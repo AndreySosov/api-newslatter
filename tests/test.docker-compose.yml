@@ -39,7 +39,7 @@ services:
     ports:
       - "5432:5432"
     environment:
-      - POSTGRES_DB=newsletter_backend
+      - POSTGRES_DB=newsletter_backend_test
       - POSTGRES_USER=user
       - POSTGRES_PASSWORD=password
     healthcheck:
@@ -60,7 +60,7 @@ services:
     entrypoint: >
       sh -c '
       while ! nc -z test-postgres 5432; do sleep 1; done &&
-      pytest tests/src/ 
+      pytest tests/src/ --scope=docker
       '
 
 volumes:

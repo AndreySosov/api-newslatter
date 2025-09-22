@@ -5,8 +5,35 @@ description = "Add your description here"
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
+    "asyncpg>=0.30.0",
+    "dotenv>=0.9.9",
     "pytest>=8.4.2",
     "pytest-asyncio>=1.2.0",
     "pytest-cov>=7.0.0",
+    "ruff>=0.13.1",
+    "sqlalchemy>=2.0.43",
     "structlog>=25.4.0",
+]
+[tool.ruff.lint]
+select = ["ALL"]
+ignore = [
+    "ANN",
+    "D",
+    "RUF001",
+    "TC003",
+    "TD002",
+    "TD003",
+    "FIX002",
+    "TC001",
+    "S104",
+    "COM812",
+    "FA102",
+    "ERA001",
+    "TC002",
+    "S311",
+]
+[tool.ruff]
+line-length = 120
+exclude = [
+    "src/infrastructure/postgres/migrations",
 ]
