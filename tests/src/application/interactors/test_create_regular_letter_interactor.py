@@ -1,0 +1,27 @@
+import pytest
+from src.application.interactors.create_regular_letter_interactor import CreateRegularLetterInteractor
+from src.application.dto.regular_letter import CreateLetterDTO
+from sqlalchemy import select
+from src.infrastructure.postgres.tables import letters
+
+
+@pytest.mark.asyncio
+async def test_create_regular_letter_interactor(logger, transaction_manager, letter_mapper, session):
+    dto = CreateLetterDTO(
+        email="email",
+        time_interval="time_interval"
+    )
+
+    interactor = CreateRegularLetterInteractor(
+        logger=logger,
+        transaction_manager=transaction_manager,
+        letter_mapper=letter_mapper
+    )
+    created = await interactor(dto)
+
+    rows = await session.execute(select(letters))
+    result = rows.mappings().all()
+    assert len(result) == 1
+    assert result[0].email == dto.email
+    assert result[0].time_interval == dto.time_interval
+    assert result[0].task_id == created.task_id

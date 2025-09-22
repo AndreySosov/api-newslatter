@@ -2,6 +2,7 @@ import pytest_asyncio
 from sqlalchemy.ext.asyncio import async_sessionmaker, create_async_engine
 
 from src.infrastructure.postgres.tables import metadata
+from src.infrastructure.postgres.transaction_manager import TransactionManager
 
 
 @pytest_asyncio.fixture(scope="session")
@@ -35,3 +36,8 @@ async def setup_db(engine, logger):
     yield
     async with engine.begin() as conn:
         await conn.run_sync(metadata.drop_all)
+
+
+@pytest_asyncio.fixture(scope="function")
+async def transaction_manager(session):
+    return TransactionManager(session)
