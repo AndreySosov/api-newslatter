@@ -1,0 +1,68 @@
+services:
+  redis-test:
+    container_name: test-redis
+    image: redis:latest
+    ports:
+      - 6379:6379
+    restart: always
+    healthcheck:
+      test: [ "CMD", "redis-cli", "ping" ]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+
+  rabbit-test:
+    image: rabbitmq:3.11-management-alpine
+    container_name: test-rabbit
+    ports:
+      - "15672:15672"
+      - "5672:5672"
+    environment:
+      RABBITMQ_ERLANG_COOKIE: "test-cookie-please-change"
+      RABBITMQ_DEFAULT_USER: "testuser"
+      RABBITMQ_DEFAULT_PASS: "testpass"
+      RABBITMQ_DEFAULT_VHOST: "/"
+    volumes:
+      - test_rabbit_data:/var/lib/rabbitmq
+    healthcheck:
+      test: [ "CMD", "rabbitmq-diagnostics", "-q", "ping" ]
+      interval: 30s
+      timeout: 30s
+      retries: 3
+
+  test-postgres:
+    image: postgres:16-alpine
+    container_name: test-postgres
+    restart: always
+    volumes:
+      - test_postgres_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    environment:
+      - POSTGRES_DB=newsletter_backend
+      - POSTGRES_USER=user
+      - POSTGRES_PASSWORD=password
+    healthcheck:
+      test: [ "CMD", "pg_isready", "-U", "user", "-h", "test-postgres" ]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+
+
+  tests:
+    container_name: tests
+    build:
+      context: ../.
+    volumes:
+      - ../.:/app
+    working_dir: /app
+
+    entrypoint: >
+      sh -c '
+      while ! nc -z test-postgres 5432; do sleep 1; done &&
+      pytest tests/src/ 
+      '
+
+volumes:
+  test_postgres_data:
+  test_rabbit_data:
