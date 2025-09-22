@@ -5,13 +5,13 @@ from src.infrastructure.postgres.tables import letters
 
 
 @pytest.mark.asyncio
-async def test_create_and_get_letter(letter_mapper, session):
+async def test_create_and_get_letter(letters_mapper, session):
     letter = RegularLetter(
         email="email",
         time_interval="time_interval",
         task_id="task_id"
     )
-    await letter_mapper.create(data=letter)
+    await letters_mapper.create(data=letter)
 
     rows = await session.execute(select(letters))
     result = rows.mappings().all()

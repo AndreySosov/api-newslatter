@@ -1,5 +1,6 @@
 from sqlalchemy import insert
 from sqlalchemy.ext.asyncio import AsyncSession
+
 from src.domain.entities.regular_letter import RegularLetter
 from src.infrastructure.postgres.tables import letters
 

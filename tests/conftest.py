@@ -45,4 +45,5 @@ def is_in_docker(request):
 pytest_plugins = [
     "tests.fixtures.postgres",
     "tests.fixtures.mapper",
+    "tests.fixtures.config",
 ]

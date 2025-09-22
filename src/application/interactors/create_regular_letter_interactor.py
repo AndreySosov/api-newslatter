@@ -1,7 +1,8 @@
 import uuid
 
-from src.application.dto.regular_letter import CreateLetterDTO
 import structlog
+
+from src.application.dto.regular_letter import CreateLetterDTO
 from src.domain.entities.regular_letter import RegularLetter
 from src.infrastructure.postgres.letter_mapper import LettersMapper
 from src.infrastructure.postgres.transaction_manager import TransactionManager
@@ -13,11 +14,11 @@ class CreateRegularLetterInteractor:
             *,
             logger: structlog.BoundLogger,
             transaction_manager: TransactionManager,
-            letter_mapper: LettersMapper
+            letters_mapper: LettersMapper
     ):
         self.logger = logger
         self.transaction_manager = transaction_manager
-        self.letter_mapper = letter_mapper
+        self.letters_mapper = letters_mapper
 
     async def __call__(self, data: CreateLetterDTO):
         letter_entity = RegularLetter(
@@ -27,6 +28,6 @@ class CreateRegularLetterInteractor:
         )
 
         async with self.transaction_manager.transaction_context():
-            await self.letter_mapper.create(data=letter_entity)
+            await self.letters_mapper.create(data=letter_entity)
 
         return letter_entity
