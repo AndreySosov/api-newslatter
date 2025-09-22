@@ -15,5 +15,12 @@ def load_config_from_env() -> Config:
 
 
 def load_forward_from_dotenv_file() -> Config:
+    # if os.getenv("TESTS") == "true":
+    #     load_dotenv(
+    #         dotenv_path="tests/.env.test",
+    #         override=True,
+    #     )
+    #
+    # else:
     load_dotenv()
     return load_config_from_env()

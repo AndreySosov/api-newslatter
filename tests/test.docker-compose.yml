@@ -1,5 +1,5 @@
 services:
-  redis-test:
+  test-redis:
     container_name: test-redis
     image: redis:latest
     ports:
@@ -11,17 +11,15 @@ services:
       timeout: 5s
       retries: 3
 
-  rabbit-test:
+  test-rabbit:
     image: rabbitmq:3.11-management-alpine
     container_name: test-rabbit
     ports:
       - "15672:15672"
       - "5672:5672"
     environment:
-      RABBITMQ_ERLANG_COOKIE: "test-cookie-please-change"
-      RABBITMQ_DEFAULT_USER: "testuser"
-      RABBITMQ_DEFAULT_PASS: "testpass"
-      RABBITMQ_DEFAULT_VHOST: "/"
+      RABBITMQ_DEFAULT_USER: guest
+      RABBITMQ_DEFAULT_PASS: guest
     volumes:
       - test_rabbit_data:/var/lib/rabbitmq
     healthcheck:
@@ -56,12 +54,45 @@ services:
     volumes:
       - ../.:/app
     working_dir: /app
-
+    env_file:
+      - .env.test
     entrypoint: >
       sh -c '
       while ! nc -z test-postgres 5432; do sleep 1; done &&
       pytest tests/src/ --scope=docker
       '
+
+  taskiq_scheduler:
+    container_name: taskiq_scheduler
+    build:
+      context: ../.
+    volumes:
+      - ../.:/usr/src/app
+    env_file:
+      - .env.test
+    depends_on:
+      test-rabbit:
+        condition: service_healthy
+    command: >
+      sh -c "taskiq scheduler src.presentation.taskiq_api.main:scheduler -fsd"
+
+
+  taskiq_worker:
+    container_name: taskiq_worker
+    build:
+      context: ../.
+    volumes:
+      - ../.:/usr/src/app
+    env_file:
+      - .env.test
+    depends_on:
+      test-rabbit:
+        condition: service_healthy
+      test-redis:
+        condition: service_healthy
+
+    command: sh -c "taskiq worker src.presentation.taskiq_api.main:broker -fsd"
+
 
 volumes:
   test_postgres_data:
