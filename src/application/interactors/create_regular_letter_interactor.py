@@ -19,11 +19,10 @@ class CreateRegularLetterInteractor:
         self.logger = logger
         self.transaction_manager = transaction_manager
         self.letters_mapper = letters_mapper
-        self.taskiq_redis_source = redis_source
 
     async def __call__(self, data: CreateLetterDTO):
         taskiq_task = await execute_daily_tasks.schedule_by_cron(
-            source=self.taskiq_redis_source, cron="* * * * *",
+            source=redis_source, cron="* * * * *",
         )
 
         letter_entity = RegularLetter(
