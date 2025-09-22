@@ -1,6 +1,9 @@
 from sqlalchemy import (
+    Column,
+    Integer,
     MetaData,
-    Table, Column, Integer, String,
+    String,
+    Table,
 )
 
 metadata = MetaData()
