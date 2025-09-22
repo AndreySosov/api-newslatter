@@ -18,6 +18,7 @@ letters = Table(
         "email",
         String,
         nullable=False,
+        index=True,
     ),
     Column(
         "time_interval",
