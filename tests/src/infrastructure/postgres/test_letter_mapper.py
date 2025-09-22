@@ -1,0 +1,22 @@
+import pytest
+from src.domain.entities.regular_letter import RegularLetter
+from sqlalchemy import select
+from src.infrastructure.postgres.tables import letters
+
+
+@pytest.mark.asyncio
+async def test_create_and_get_letter(letter_mapper, session):
+    letter = RegularLetter(
+        email="email",
+        time_interval="time_interval",
+        task_id="task_id"
+    )
+    await letter_mapper.create(data=letter)
+
+    rows = await session.execute(select(letters))
+    result = rows.mappings().all()
+
+    assert len(result) == 1
+    assert result[0].email == "email"
+    assert result[0].time_interval == "time_interval"
+    assert result[0].task_id == "task_id"
