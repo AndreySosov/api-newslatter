@@ -41,6 +41,7 @@ ignore = [
     "ERA001",
     "TC002",
     "S311",
+    "B904",
 ]
 [tool.ruff]
 line-length = 120

@@ -3,7 +3,7 @@ from typing import TypedDict
 from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from src.infrastructure.exceptions import ObjDoesNotExistsError, ErrorMessage
+from src.infrastructure.exceptions import ErrorMessage, ObjDoesNotExistsError
 from src.infrastructure.postgres.tables import letters
 
 

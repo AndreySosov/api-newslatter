@@ -10,3 +10,7 @@ class ErrorMessage(Enum):
 
 class ObjDoesNotExistsError(Exception):
     pass
+
+
+class TransactionError(Exception):
+    pass

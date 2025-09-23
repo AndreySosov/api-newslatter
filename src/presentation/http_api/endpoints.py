@@ -25,9 +25,9 @@ async def add_new_letter_to_cron(
     try:
         await interactor(payload)
         return JSONResponse({"status": "done", "msg": "created_successfully"}, status_code=200)
-    except Exception as e:
+    except Exception:
         logger.exception("smth went wrong")
-        raise HTTPException(status_code=400, detail=f"Server error")
+        raise HTTPException(status_code=400, detail="Server error")
 
 
 @router.get("/all/")
@@ -58,6 +58,6 @@ async def remove_from_scheduling(
         return JSONResponse({"status": "done"}, status_code=200)
     except ObjDoesNotExistsError:
         raise HTTPException(status_code=400, detail="does not exist")
-    except Exception as e:
+    except Exception:
         logger.exception("smth went wrong")
-        raise HTTPException(status_code=400, detail=f"Server error")
+        raise HTTPException(status_code=400, detail="Server error")

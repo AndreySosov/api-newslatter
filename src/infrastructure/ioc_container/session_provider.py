@@ -1,5 +1,6 @@
 from collections.abc import AsyncIterable
 
+import structlog
 from dishka import Provider, Scope, from_context, provide
 from sqlalchemy.ext.asyncio import (
     AsyncEngine,
@@ -44,8 +45,8 @@ class SessionProvider(Provider):
         await session.close()
 
     @provide(scope=Scope.REQUEST)
-    async def get_transaction_manager(self, session: AsyncSession) -> TransactionManager:
-        return TransactionManager(session=session)
+    async def get_transaction_manager(self, session: AsyncSession, logger: structlog.BoundLogger) -> TransactionManager:
+        return TransactionManager(session=session, logger=logger)
 
     @provide(scope=Scope.REQUEST)
     async def get_letters_mapper(self, session: AsyncSession) -> LettersMapper:

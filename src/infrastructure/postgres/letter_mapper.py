@@ -1,9 +1,9 @@
-from sqlalchemy import insert, select, delete
+from sqlalchemy import delete, insert, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from src.domain.entities.regular_letter import RegularLetter
+from src.infrastructure.exceptions import ErrorMessage, ObjDoesNotExistsError
 from src.infrastructure.postgres.tables import letters
-from src.infrastructure.exceptions import ObjDoesNotExistsError, ErrorMessage
 
 
 class LettersMapper:

@@ -43,8 +43,8 @@ async def setup_db(engine, logger):
 
 
 @pytest_asyncio.fixture(scope="function")
-async def transaction_manager(session):
-    return TransactionManager(session)
+async def transaction_manager(session, logger):
+    return TransactionManager(session, logger)
 
 
 fake = Faker()
