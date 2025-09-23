@@ -6,6 +6,7 @@ from fastapi.responses import JSONResponse
 
 from src.application.dto.regular_letter import CreateLetterDTO
 from src.application.interactors.create_regular_letter_interactor import CreateRegularLetterInteractor
+from src.application.interactors.remove_from_scheduling_interactor import RemoveFromSchedulingInteractor
 from src.infrastructure.exceptions import ObjDoesNotExistsError
 from src.infrastructure.reader.letters_reader import Letter, LettersReader
 
@@ -44,3 +45,19 @@ async def get_all_scheduled_letter_by_email(email: str, reader: FromDishka[Lette
         return await reader.get_letter_by_email(email=email)
     except ObjDoesNotExistsError:
         raise HTTPException(status_code=400, detail="does not exist")
+
+
+@router.delete("/{email}/")
+@inject
+async def remove_from_scheduling(
+        email: str, interactor: FromDishka[RemoveFromSchedulingInteractor],
+        logger: FromDishka[structlog.BoundLogger]
+):
+    try:
+        await interactor(email=email)
+        return JSONResponse({"status": "done"}, status_code=200)
+    except ObjDoesNotExistsError:
+        raise HTTPException(status_code=400, detail="does not exist")
+    except Exception as e:
+        logger.exception("smth went wrong")
+        raise HTTPException(status_code=400, detail=f"Server error")

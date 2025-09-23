@@ -3,7 +3,7 @@ from typing import TypedDict
 from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from src.infrastructure.exceptions import ObjDoesNotExistsError
+from src.infrastructure.exceptions import ObjDoesNotExistsError, ErrorMessage
 from src.infrastructure.postgres.tables import letters
 
 
@@ -45,6 +45,6 @@ class LettersReader:
         result = result.scalars().first()
 
         if result is None:
-            raise ObjDoesNotExistsError("Scheduled letter with email={} does not exist")
+            raise ObjDoesNotExistsError(ErrorMessage.obj_does_not_exist.format(email))
 
         return result

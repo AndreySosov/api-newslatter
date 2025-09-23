@@ -1,12 +1,11 @@
 from dataclasses import asdict
 
 import pytest
-from sqlalchemy import select
-from httpx import AsyncClient
+from sqlalchemy import select, insert
 from src.application.dto.regular_letter import CreateLetterDTO
 from src.infrastructure.postgres.tables import letters
-from unittest.mock import AsyncMock, patch
-from src.presentation.http_api.main import app_factory
+from unittest.mock import patch
+from src.presentation.taskiq_api.tasks import execute_regular_task
 
 
 @pytest.mark.asyncio
@@ -93,3 +92,43 @@ async def test_get_letter_by_email_fake_email(client):
     response = await client.get("/api/newsletter/fake/")
     assert response.status_code == 400
     assert response.json()["detail"] == "does not exist"
+
+
+@pytest.mark.asyncio
+async def test_remove_from_scheduling(client, session, redis_source):
+    task = await execute_regular_task.schedule_by_cron(
+        source=redis_source, cron="* * * * *",
+    )
+    email = "fake email"
+    await session.execute(
+        insert(letters).values(
+            email=email,
+            time_interval="time",
+            task_id=task.schedule_id
+        )
+    )
+    await session.commit()
+
+    response = await client.delete(f"/api/newsletter/{email}/")
+    assert response.status_code == 200, response.content
+
+
+@pytest.mark.asyncio
+async def test_remove_from_scheduling_email_does_not_exist(client):
+    response = await client.delete(f"/api/newsletter/some_email/")
+    assert response.status_code == 400, response.content
+    assert response.json()["detail"] == "does not exist"
+
+
+@pytest.mark.asyncio
+async def test_remove_from_scheduling_smth_went_wrong(client):
+    with patch(
+            "src.presentation.http_api.endpoints.RemoveFromSchedulingInteractor.__call__",
+    ) as mocked_call:
+        mocked_call.side_effect = Exception("something went wrong")
+
+        response = await client.delete(f"/api/newsletter/some_email/")
+
+        assert response.status_code == 400
+        data = response.json()
+        assert data["detail"] == "Server error"

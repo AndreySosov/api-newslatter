@@ -3,7 +3,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from src.domain.entities.regular_letter import RegularLetter
 from src.infrastructure.postgres.tables import letters
-from src.infrastructure.exceptions import ObjDoesNotExistsError
+from src.infrastructure.exceptions import ObjDoesNotExistsError, ErrorMessage
 
 
 class LettersMapper:
@@ -27,7 +27,7 @@ class LettersMapper:
         result = rows.mappings().first()
 
         if result is None:
-            raise ObjDoesNotExistsError()
+            raise ObjDoesNotExistsError(ErrorMessage.obj_does_not_exist.format(email))
 
         return RegularLetter(
             email=result.email,
