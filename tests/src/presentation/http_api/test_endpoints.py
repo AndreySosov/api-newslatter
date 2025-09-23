@@ -27,7 +27,7 @@ async def test_add_new_letter_to_cron(client, session, logger):
 
 
 @pytest.mark.asyncio
-async def test_list_all_scheduled_letters(client, logger, session, insert_several_letters):
+async def test_list_all_scheduled_letters(client, logger, insert_several_letters):
     response = client.get("/api/newsletter/all/")
 
     assert response.status_code == 200, response.content
@@ -36,3 +36,15 @@ async def test_list_all_scheduled_letters(client, logger, session, insert_severa
 
     assert isinstance(response, list)
     assert len(response) == insert_several_letters
+
+
+@pytest.mark.asyncio
+async def test_list_all_scheduled_letters_empty_list(clientgi):
+    response = client.get("/api/newsletter/all/")
+
+    assert response.status_code == 200, response.content
+
+    response = response.json()
+
+    assert isinstance(response, list)
+    assert response == []
