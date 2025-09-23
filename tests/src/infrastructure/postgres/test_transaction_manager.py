@@ -2,8 +2,8 @@ from contextlib import asynccontextmanager
 
 import pytest
 
-from src.infrastructure.postgres.transaction_manager import TransactionManager
 from src.infrastructure.exceptions import TransactionError
+from src.infrastructure.postgres.transaction_manager import TransactionManager
 
 
 @pytest.mark.asyncio
