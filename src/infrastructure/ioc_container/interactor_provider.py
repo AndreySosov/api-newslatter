@@ -1,8 +1,10 @@
-from dishka import Provider, Scope, provide
-from src.application.interactors.create_regular_letter_interactor import CreateRegularLetterInteractor
 import structlog
-from src.infrastructure.postgres.transaction_manager import TransactionManager
+from dishka import Provider, Scope, provide
+
+from src.application.interactors.create_regular_letter_interactor import CreateRegularLetterInteractor
 from src.infrastructure.postgres.letter_mapper import LettersMapper
+from src.infrastructure.postgres.transaction_manager import TransactionManager
+from taskiq_redis import ListRedisScheduleSource
 
 
 class InteractorProvider(Provider):
@@ -11,10 +13,12 @@ class InteractorProvider(Provider):
             self,
             logger: structlog.BoundLogger,
             transaction_manager: TransactionManager,
-            letters_mapper: LettersMapper
+            letters_mapper: LettersMapper,
+            redis_source: ListRedisScheduleSource
     ) -> CreateRegularLetterInteractor:
         return CreateRegularLetterInteractor(
             logger=logger,
             transaction_manager=transaction_manager,
-            letters_mapper=letters_mapper
+            letters_mapper=letters_mapper,
+            redis_source=redis_source
         )

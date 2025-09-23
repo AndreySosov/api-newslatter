@@ -6,7 +6,7 @@ from src.infrastructure.postgres.tables import letters
 
 
 @pytest.mark.asyncio
-async def test_create_regular_letter_interactor(logger, transaction_manager, letters_mapper, session):
+async def test_create_regular_letter_interactor(logger, transaction_manager, letters_mapper, session, redis_source):
     dto = CreateLetterDTO(
         email="email",
         time_interval="time_interval"
@@ -15,7 +15,8 @@ async def test_create_regular_letter_interactor(logger, transaction_manager, let
     interactor = CreateRegularLetterInteractor(
         logger=logger,
         transaction_manager=transaction_manager,
-        letters_mapper=letters_mapper
+        letters_mapper=letters_mapper,
+        redis_source=redis_source
     )
     created = await interactor(dto)
 

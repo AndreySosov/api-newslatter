@@ -46,4 +46,5 @@ pytest_plugins = [
     "tests.fixtures.postgres",
     "tests.fixtures.mapper",
     "tests.fixtures.config",
+    "tests.fixtures.taskiq",
 ]

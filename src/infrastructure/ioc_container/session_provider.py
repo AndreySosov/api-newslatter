@@ -9,8 +9,8 @@ from sqlalchemy.ext.asyncio import (
 )
 
 from src.infrastructure.config.config_storage import Config
-from src.infrastructure.postgres.transaction_manager import TransactionManager
 from src.infrastructure.postgres.letter_mapper import LettersMapper
+from src.infrastructure.postgres.transaction_manager import TransactionManager
 
 
 class SessionProvider(Provider):

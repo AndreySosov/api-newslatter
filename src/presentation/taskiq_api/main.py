@@ -1,10 +1,9 @@
-from taskiq import TaskiqEvents, TaskiqState
-from taskiq_redis import ListRedisScheduleSource
-from taskiq import TaskiqScheduler
+from taskiq import TaskiqEvents, TaskiqScheduler, TaskiqState
+from taskiq.schedule_sources import LabelScheduleSource
 from taskiq_aio_pika import AioPikaBroker
+from taskiq_redis import ListRedisScheduleSource
 
 from src.infrastructure.config.config_loader import load_forward_from_dotenv_file
-from taskiq.schedule_sources import LabelScheduleSource
 
 config = load_forward_from_dotenv_file()
 broker = AioPikaBroker(config.rabbitmq)
