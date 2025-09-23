@@ -1,8 +1,9 @@
-from sqlalchemy import insert
+from sqlalchemy import insert, select, delete
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from src.domain.entities.regular_letter import RegularLetter
 from src.infrastructure.postgres.tables import letters
+from src.infrastructure.exceptions import ObjDoesNotExistsError
 
 
 class LettersMapper:
@@ -20,3 +21,19 @@ class LettersMapper:
             )
         )
         return data
+
+    async def get_by_email(self, *, email: str) -> RegularLetter:
+        rows = await self.session.execute(select(letters).where(letters.c.email == email))
+        result = rows.mappings().first()
+
+        if result is None:
+            raise ObjDoesNotExistsError()
+
+        return RegularLetter(
+            email=result.email,
+            time_interval=result.time_interval,
+            task_id=result.task_id,
+        )
+
+    async def drop_by_email(self, *, email: str):
+        await self.session.execute(delete(letters).where(letters.c.email == email))
