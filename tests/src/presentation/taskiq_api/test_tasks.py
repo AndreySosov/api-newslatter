@@ -1,4 +1,5 @@
 import pytest
+
 from src.presentation.taskiq_api.tasks import execute_regular_task
 
 

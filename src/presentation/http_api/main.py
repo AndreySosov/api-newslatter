@@ -1,10 +1,11 @@
 from dishka import make_async_container
 from dishka.integrations.fastapi import setup_dishka
 from fastapi import FastAPI
+from fastapi.responses import ORJSONResponse
+
 from src.infrastructure.config.config_loader import load_forward_from_dotenv_file
 from src.infrastructure.config.config_storage import Config
-from fastapi.responses import ORJSONResponse
-from src.infrastructure.ioc_container import LoggerProvider, SessionProvider, RedisProvider, InteractorProvider
+from src.infrastructure.ioc_container import InteractorProvider, LoggerProvider, RedisProvider, SessionProvider
 from src.presentation.http_api.endpoints import router
 
 

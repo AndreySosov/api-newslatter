@@ -1,4 +1,5 @@
 import pytest_asyncio
+
 from src.infrastructure.postgres.letter_mapper import LettersMapper
 
 

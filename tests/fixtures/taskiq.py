@@ -1,6 +1,5 @@
-from taskiq_redis import ListRedisScheduleSource
-
 import pytest_asyncio
+from taskiq_redis import ListRedisScheduleSource
 
 
 @pytest_asyncio.fixture

@@ -1,6 +1,7 @@
 import pytest
-from src.domain.entities.regular_letter import RegularLetter
 from sqlalchemy import select
+
+from src.domain.entities.regular_letter import RegularLetter
 from src.infrastructure.postgres.tables import letters
 
 

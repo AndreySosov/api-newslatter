@@ -1,11 +1,12 @@
-import pytest_asyncio
-from sqlalchemy.ext.asyncio import async_sessionmaker, create_async_engine
-from sqlalchemy import insert
-from src.infrastructure.postgres.tables import metadata
-from src.infrastructure.postgres.transaction_manager import TransactionManager
-from faker import Faker
 import random
-from src.infrastructure.postgres.tables import letters
+
+import pytest_asyncio
+from faker import Faker
+from sqlalchemy import insert
+from sqlalchemy.ext.asyncio import async_sessionmaker, create_async_engine
+
+from src.infrastructure.postgres.tables import letters, metadata
+from src.infrastructure.postgres.transaction_manager import TransactionManager
 
 
 @pytest_asyncio.fixture(scope="session")

@@ -1,7 +1,8 @@
 import pytest
-from src.infrastructure.postgres.tables import letters
 from sqlalchemy import select
+
 from src.infrastructure.exceptions import ObjDoesNotExistsError
+from src.infrastructure.postgres.tables import letters
 
 
 @pytest.mark.asyncio

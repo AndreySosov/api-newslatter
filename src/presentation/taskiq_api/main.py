@@ -1,4 +1,4 @@
-from taskiq import TaskiqEvents, TaskiqScheduler, TaskiqState, InMemoryBroker
+from taskiq import InMemoryBroker, TaskiqEvents, TaskiqScheduler, TaskiqState
 from taskiq.schedule_sources import LabelScheduleSource
 from taskiq_aio_pika import AioPikaBroker
 from taskiq_redis import ListRedisScheduleSource

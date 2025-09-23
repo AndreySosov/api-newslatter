@@ -1,8 +1,10 @@
-from sqlalchemy.ext.asyncio import AsyncSession
 from typing import TypedDict
+
 from sqlalchemy import func, select
-from src.infrastructure.postgres.tables import letters
+from sqlalchemy.ext.asyncio import AsyncSession
+
 from src.infrastructure.exceptions import ObjDoesNotExistsError
+from src.infrastructure.postgres.tables import letters
 
 
 class Letter(TypedDict):

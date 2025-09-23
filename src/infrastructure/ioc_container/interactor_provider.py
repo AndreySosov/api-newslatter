@@ -1,10 +1,10 @@
 import structlog
 from dishka import Provider, Scope, provide
+from taskiq_redis import ListRedisScheduleSource
 
 from src.application.interactors.create_regular_letter_interactor import CreateRegularLetterInteractor
 from src.infrastructure.postgres.letter_mapper import LettersMapper
 from src.infrastructure.postgres.transaction_manager import TransactionManager
-from taskiq_redis import ListRedisScheduleSource
 
 
 class InteractorProvider(Provider):

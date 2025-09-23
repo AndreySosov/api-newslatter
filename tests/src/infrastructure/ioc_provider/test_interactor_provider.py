@@ -1,8 +1,9 @@
-from dishka import make_async_container
 import pytest
-from src.infrastructure.config.config_storage import Config
-from src.infrastructure.ioc_container import LoggerProvider, SessionProvider, InteractorProvider, RedisProvider
+from dishka import make_async_container
+
 from src.application.interactors.create_regular_letter_interactor import CreateRegularLetterInteractor
+from src.infrastructure.config.config_storage import Config
+from src.infrastructure.ioc_container import InteractorProvider, LoggerProvider, RedisProvider, SessionProvider
 
 
 @pytest.mark.asyncio

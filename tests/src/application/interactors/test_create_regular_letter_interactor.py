@@ -1,7 +1,8 @@
 import pytest
-from src.application.interactors.create_regular_letter_interactor import CreateRegularLetterInteractor
-from src.application.dto.regular_letter import CreateLetterDTO
 from sqlalchemy import select
+
+from src.application.dto.regular_letter import CreateLetterDTO
+from src.application.interactors.create_regular_letter_interactor import CreateRegularLetterInteractor
 from src.infrastructure.postgres.tables import letters
 
 

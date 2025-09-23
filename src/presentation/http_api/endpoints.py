@@ -1,12 +1,13 @@
 import structlog
-from fastapi import APIRouter, HTTPException
-from dishka.integrations.fastapi import inject
 from dishka import FromDishka
+from dishka.integrations.fastapi import inject
+from fastapi import APIRouter, HTTPException
+from fastapi.responses import JSONResponse
+
 from src.application.dto.regular_letter import CreateLetterDTO
 from src.application.interactors.create_regular_letter_interactor import CreateRegularLetterInteractor
-from fastapi.responses import JSONResponse
-from src.infrastructure.reader.letters_reader import LettersReader, Letter
 from src.infrastructure.exceptions import ObjDoesNotExistsError
+from src.infrastructure.reader.letters_reader import Letter, LettersReader
 
 router = APIRouter(
     prefix="/api/newsletter",
@@ -24,8 +25,8 @@ async def add_new_letter_to_cron(
         await interactor(payload)
         return JSONResponse({"status": "done", "msg": "created_successfully"}, status_code=200)
     except Exception as e:
-        logger.exception(str(e))
-        raise HTTPException(status_code=400, detail=f"Error {str(e)}")
+        logger.exception("smth went wrong")
+        raise HTTPException(status_code=400, detail=f"Server error")
 
 
 @router.get("/all/")

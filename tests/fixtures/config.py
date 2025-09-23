@@ -1,4 +1,5 @@
 import pytest
+
 from src.infrastructure.config.config_storage import Config
 
 

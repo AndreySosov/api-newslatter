@@ -1,6 +1,6 @@
+import pytest
 import structlog
 from dishka import make_async_container
-import pytest
 
 from src.infrastructure.ioc_container import LoggerProvider
 

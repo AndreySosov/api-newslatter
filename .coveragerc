@@ -2,3 +2,5 @@
 omit =
     src/infrastructure/postgres/migrations/*
     src/presentation/taskiq_api/main.py
+concurrency =
+    greenlet
