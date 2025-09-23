@@ -62,3 +62,4 @@ async def insert_several_letters(session):
             )
         )
     await session.commit()
+    return fake_letters_amount
