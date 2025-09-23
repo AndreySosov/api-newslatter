@@ -1,12 +1,11 @@
 import pytest
-from src.infrastructure.reader.letters_reader import LettersReader
 from src.infrastructure.postgres.tables import letters
 from sqlalchemy import select
+from src.infrastructure.exceptions import ObjDoesNotExistsError
 
 
 @pytest.mark.asyncio
-async def test_letters_reader(insert_several_letters, session, logger):
-    reader = LettersReader(session)
+async def test_letters_reader_get_all_letters(reader, session, insert_several_letters, logger):
     result = await reader.get_all_letters()
 
     rows = await session.execute(select(letters))
@@ -21,3 +20,22 @@ async def test_letters_reader(insert_several_letters, session, logger):
     ]
 
     assert result == expected
+
+
+@pytest.mark.asyncio
+async def test_letters_reader_get_letter_by_email(reader, insert_several_letters, session, logger):
+    rows = await session.execute(select(letters))
+    first_one = rows.mappings().first()
+
+    get_by_email = await reader.get_letter_by_email(email=first_one.email)
+
+    assert get_by_email is not None
+    assert get_by_email["id"] == first_one.id
+    assert get_by_email["time_interval"] == first_one.time_interval
+    assert get_by_email["task_id"] == first_one.task_id
+
+
+@pytest.mark.asyncio
+async def test_letters_reader_get_letter_by_email_non_existing_email(reader, session, logger):
+    with pytest.raises(ObjDoesNotExistsError):
+        await reader.get_letter_by_email(email="bla bla bla")

@@ -48,4 +48,5 @@ pytest_plugins = [
     "tests.fixtures.config",
     "tests.fixtures.taskiq",
     "tests.fixtures.fastapi",
+    "tests.fixtures.reader",
 ]

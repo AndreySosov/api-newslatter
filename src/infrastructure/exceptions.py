@@ -1,0 +1,2 @@
+class ObjDoesNotExistsError(Exception):
+    pass
