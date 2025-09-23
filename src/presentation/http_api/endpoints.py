@@ -5,6 +5,7 @@ from dishka import FromDishka
 from src.application.dto.regular_letter import CreateLetterDTO
 from src.application.interactors.create_regular_letter_interactor import CreateRegularLetterInteractor
 from fastapi.responses import JSONResponse
+from src.infrastructure.reader.letters_reader import LettersReader
 
 router = APIRouter(
     prefix="/api/newsletter",
@@ -26,9 +27,9 @@ async def add_new_letter_to_cron(
         raise HTTPException(status_code=400, detail=f"Error {str(e)}")
 
 
-# @router.get("/all/")
-# @inject
-# async def get_all_scheduled_letters(
-#         reader: FromDishka[LettersReader]
-# ):
-#     pass
+@router.get("/all/")
+@inject
+async def get_all_scheduled_letters(
+        reader: FromDishka[LettersReader]
+):
+    pass

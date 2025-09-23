@@ -11,6 +11,7 @@ from sqlalchemy.ext.asyncio import (
 from src.infrastructure.config.config_storage import Config
 from src.infrastructure.postgres.letter_mapper import LettersMapper
 from src.infrastructure.postgres.transaction_manager import TransactionManager
+from src.infrastructure.reader.letters_reader import LettersReader
 
 
 class SessionProvider(Provider):
@@ -49,3 +50,7 @@ class SessionProvider(Provider):
     @provide(scope=Scope.REQUEST)
     async def get_letters_mapper(self, session: AsyncSession) -> LettersMapper:
         return LettersMapper(session=session)
+
+    @provide(scope=Scope.REQUEST)
+    async def get_letters_reader(self, session: AsyncSession) -> LettersReader:
+        return LettersReader(session=session)

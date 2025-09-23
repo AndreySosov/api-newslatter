@@ -8,6 +8,7 @@ from sqlalchemy.ext.asyncio import (
 
 from src.infrastructure.postgres.letter_mapper import LettersMapper
 from src.infrastructure.postgres.transaction_manager import TransactionManager
+from src.infrastructure.reader.letters_reader import LettersReader
 
 
 @pytest.mark.asyncio
@@ -22,3 +23,4 @@ async def test_session_provider(config):
         assert await request_scope.get(TransactionManager)
 
         assert await request_scope.get(LettersMapper)
+        assert await request_scope.get(LettersReader)
