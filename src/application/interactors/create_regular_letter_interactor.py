@@ -4,7 +4,7 @@ from src.application.dto.regular_letter import CreateLetterDTO
 from src.domain.entities.regular_letter import RegularLetter
 from src.infrastructure.postgres.letter_mapper import LettersMapper
 from src.infrastructure.postgres.transaction_manager import TransactionManager
-from src.presentation.taskiq_api.tasks import execute_daily_tasks
+from src.presentation.taskiq_api.tasks import execute_regular_task
 
 from taskiq_redis import ListRedisScheduleSource
 
@@ -24,7 +24,7 @@ class CreateRegularLetterInteractor:
         self.redis_source = redis_source
 
     async def __call__(self, data: CreateLetterDTO):
-        taskiq_task = await execute_daily_tasks.schedule_by_cron(
+        taskiq_task = await execute_regular_task.schedule_by_cron(
             source=self.redis_source, cron="* * * * *",
         )
 
