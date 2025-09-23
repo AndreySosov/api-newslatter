@@ -1,8 +1,11 @@
 import pytest_asyncio
 from sqlalchemy.ext.asyncio import async_sessionmaker, create_async_engine
-
+from sqlalchemy import insert
 from src.infrastructure.postgres.tables import metadata
 from src.infrastructure.postgres.transaction_manager import TransactionManager
+from faker import Faker
+import random
+from src.infrastructure.postgres.tables import letters
 
 
 @pytest_asyncio.fixture(scope="session")
@@ -41,3 +44,21 @@ async def setup_db(engine, logger):
 @pytest_asyncio.fixture(scope="function")
 async def transaction_manager(session):
     return TransactionManager(session)
+
+
+fake = Faker()
+
+
+@pytest_asyncio.fixture(scope="function")
+async def insert_several_letters(session):
+    fake_letters_amount = random.randint(1, 5)
+
+    for _ in range(fake_letters_amount):
+        await session.execute(
+            insert(letters).values(
+                email=fake.email(),
+                time_interval=fake.word(),
+                task_id=str(fake.uuid4())
+            )
+        )
+    await session.commit()

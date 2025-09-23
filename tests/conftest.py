@@ -47,4 +47,5 @@ pytest_plugins = [
     "tests.fixtures.mapper",
     "tests.fixtures.config",
     "tests.fixtures.taskiq",
+    "tests.fixtures.fastapi",
 ]
