@@ -1,8 +1,9 @@
 import pytest
-from src.presentation.taskiq_api.tasks import execute_regular_task
-from sqlalchemy import select, insert
+from sqlalchemy import insert, select
+
 from src.application.interactors.remove_from_scheduling_interactor import RemoveFromSchedulingInteractor
 from src.infrastructure.postgres.tables import letters
+from src.presentation.taskiq_api.tasks import execute_regular_task
 
 
 @pytest.mark.asyncio

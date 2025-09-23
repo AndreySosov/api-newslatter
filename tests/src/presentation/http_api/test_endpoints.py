@@ -1,10 +1,11 @@
 from dataclasses import asdict
+from unittest.mock import patch
 
 import pytest
-from sqlalchemy import select, insert
+from sqlalchemy import insert, select
+
 from src.application.dto.regular_letter import CreateLetterDTO
 from src.infrastructure.postgres.tables import letters
-from unittest.mock import patch
 from src.presentation.taskiq_api.tasks import execute_regular_task
 
 
@@ -115,7 +116,7 @@ async def test_remove_from_scheduling(client, session, redis_source):
 
 @pytest.mark.asyncio
 async def test_remove_from_scheduling_email_does_not_exist(client):
-    response = await client.delete(f"/api/newsletter/some_email/")
+    response = await client.delete("/api/newsletter/some_email/")
     assert response.status_code == 400, response.content
     assert response.json()["detail"] == "does not exist"
 
@@ -127,7 +128,7 @@ async def test_remove_from_scheduling_smth_went_wrong(client):
     ) as mocked_call:
         mocked_call.side_effect = Exception("something went wrong")
 
-        response = await client.delete(f"/api/newsletter/some_email/")
+        response = await client.delete("/api/newsletter/some_email/")
 
         assert response.status_code == 400
         data = response.json()
