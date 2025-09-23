@@ -13,7 +13,7 @@ from src.presentation.taskiq_api.tasks import execute_regular_task
 async def test_add_new_letter_to_cron(client, session, logger):
     payload = CreateLetterDTO(
         email="email",
-        time_interval="time"
+        time_interval="3w"
     )
     response = await client.post("/api/newsletter/", json=asdict(payload))
     assert response.status_code == 200, response.content

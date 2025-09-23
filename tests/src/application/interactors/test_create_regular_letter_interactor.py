@@ -4,13 +4,20 @@ from sqlalchemy import select
 from src.application.dto.regular_letter import CreateLetterDTO
 from src.application.interactors.create_regular_letter_interactor import CreateRegularLetterInteractor
 from src.infrastructure.postgres.tables import letters
+from src.infrastructure.exceptions import CronFormatError
 
 
 @pytest.mark.asyncio
-async def test_create_regular_letter_interactor(logger, transaction_manager, letters_mapper, session, redis_source):
+@pytest.mark.parametrize(
+    "time_interval",
+    ("3w", "4d", "12h", "1y")
+)
+async def test_create_regular_letter_interactor(
+        logger, transaction_manager, letters_mapper, session, redis_source, time_interval
+):
     dto = CreateLetterDTO(
         email="email",
-        time_interval="time_interval"
+        time_interval=time_interval
     )
 
     interactor = CreateRegularLetterInteractor(
@@ -19,6 +26,11 @@ async def test_create_regular_letter_interactor(logger, transaction_manager, let
         letters_mapper=letters_mapper,
         redis_source=redis_source
     )
+    if time_interval == "1y":
+        with pytest.raises(CronFormatError):
+            await interactor(dto)
+        return
+
     created = await interactor(dto)
 
     rows = await session.execute(select(letters))

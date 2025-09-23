@@ -6,6 +6,8 @@ from src.domain.entities.regular_letter import RegularLetter
 from src.infrastructure.postgres.letter_mapper import LettersMapper
 from src.infrastructure.postgres.transaction_manager import TransactionManager
 from src.presentation.taskiq_api.tasks import execute_regular_task
+import re
+from src.infrastructure.exceptions import CronFormatError, ErrorMessage
 
 
 class CreateRegularLetterInteractor:
@@ -23,18 +25,38 @@ class CreateRegularLetterInteractor:
         self.redis_source = redis_source
 
     async def __call__(self, data: CreateLetterDTO):
+        cron_schedule = self._parse_time_interval(data.time_interval)
+        self.logger.info(cron_schedule)
+
         taskiq_task = await execute_regular_task.schedule_by_cron(
-            source=self.redis_source, cron="* * * * *",
+            source=self.redis_source, cron=cron_schedule,
         )
 
         letter_entity = RegularLetter(
             email=data.email,
             time_interval=data.time_interval,
             task_id=str(taskiq_task.schedule_id)
-            # task_id=str(uuid.uuid4())
         )
 
         async with self.transaction_manager.transaction_context():
             await self.letters_mapper.create(data=letter_entity)
 
         return letter_entity
+
+    @staticmethod
+    def _parse_time_interval(time_interval: str):
+
+        match = re.compile(r"^(\d+)([wdh])$").match(time_interval.strip())
+        if not match:
+            raise CronFormatError(ErrorMessage.wrong_cron_format.value)
+
+        num = int(match.group(1))
+        unit = match.group(2)
+
+        match unit:
+            case "h":
+                return f"0 */{num} * * *"
+            case "d":
+                return f"0 0 */{num} * *"
+            case "w":
+                return f"0 0 */{num * 7} * *"

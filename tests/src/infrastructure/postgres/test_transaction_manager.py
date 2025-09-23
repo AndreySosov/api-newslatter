@@ -3,6 +3,7 @@ from contextlib import asynccontextmanager
 import pytest
 
 from src.infrastructure.postgres.transaction_manager import TransactionManager
+from src.infrastructure.exceptions import TransactionError
 
 
 @pytest.mark.asyncio
@@ -16,7 +17,7 @@ async def test_transaction_manager(session, logger):
 async def test_transaction_manager_raise_exception(session, monkeypatch, logger):
     @asynccontextmanager
     async def failing_cm():
-        raise Exception("Error")
+        raise TransactionError("Error")
         yield
 
     monkeypatch.setattr(session, "begin", failing_cm)
