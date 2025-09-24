@@ -14,6 +14,7 @@ dependencies = [
     "fastapi>=0.117.1",
     "httpx>=0.28.1",
     "mypy>=1.18.2",
+    "openpyxl>=3.1.5",
     "orjson>=3.11.3",
     "pandas==2.2.1",
     "psycopg2-binary>=2.9.10",
@@ -28,27 +29,3 @@ dependencies = [
     "taskiq-aio-pika>=0.4.3",
     "taskiq-redis>=1.1.0",
 ]
-#[tool.ruff.lint]
-#select = ["ALL"]
-#ignore = [
-#    "ANN",
-#    "D",
-#    "RUF001",
-#    "TC003",
-#    "TD002",
-#    "TD003",
-#    "FIX002",
-#    "TC001",
-#    "S104",
-#    "COM812",
-#    "FA102",
-#    "ERA001",
-#    "TC002",
-#    "S311",
-#    "B904",
-#]
-#[tool.ruff]
-#line-length = 120
-#exclude = [
-#    "src/infrastructure/postgres/migrations",
-#]

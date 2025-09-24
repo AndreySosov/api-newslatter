@@ -1,4 +1,4 @@
-import pandas as pd
+import pandas as pd  # type: ignore[import]
 
 
 class PriceList:
@@ -211,9 +211,10 @@ class PriceList:
         # we need to lurk real count cause of this price list literally public
         # so company won't show real count to concurrents and client by some reasons
         match count:
-            case _ as _count if _count in range(0, 10):
+            case _ as _count if _count in range(10):
                 return "*"
             case _ as _count if _count in range(10, 100):
                 return "**"
             case _ as _count if _count in range(100, 100_000_000_000):
                 return "***"
+        return ""

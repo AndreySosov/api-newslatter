@@ -1,8 +1,10 @@
-from src.infrastructure.mysql_price_list import PriceList
-from src.infrastructure.smtp.smtp_client import SmtpClient, EmailMessage
 import re
-import os
+from contextlib import suppress
+from pathlib import Path
+
 from src.application.dto.client import ClientInfoDto
+from src.infrastructure.mysql_price_list import PriceList
+from src.infrastructure.smtp.smtp_client import EmailMessage, SmtpClient
 
 
 class SendLetterInteractor:
@@ -18,12 +20,12 @@ class SendLetterInteractor:
 
     async def __call__(self, client: ClientInfoDto):
         df_price_list = self.price_list.get_price_list()
-        client_email = re.sub(r'\W', '_', client.client_email)
+        client_email = re.sub(r"\W", "_", client.client_email)
         file_name = f"price_list_{client_email}.xlsx"
-        try:
-            os.remove(file_name)
-        except FileNotFoundError:
-            pass
+
+        file_path = Path(file_name)
+        with suppress(FileNotFoundError):
+            file_path.unlink()
 
         df_price_list.to_excel(file_name, index=False)
 

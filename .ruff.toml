@@ -35,9 +35,12 @@ lint.ignore = [
    "RUF001",
    "TRY401",
    "B904",
+   "ASYNC230",
+   "PTH123",
 ]
 exclude = [
     "src/infrastructure/postgres/migrations",
+    "src/infrastructure/mysql_price_list.py",
 ]
 
 [lint.per-file-ignores]

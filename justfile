@@ -6,7 +6,7 @@ lint:
 
 # run mypy
 mypy:
-    mypy . --explicit-package-bases
+    mypy . --explicit-package-bases --exclude=example.py
 
 # run all tests
 test:

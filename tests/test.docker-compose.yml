@@ -59,7 +59,7 @@ services:
     entrypoint: >
       sh -c '
       while ! nc -z test-postgres 5432; do sleep 1; done &&
-      pytest tests/src/infrastructure/smtp/test_smtp_client.py --scope=docker
+      pytest tests/src/ --scope=docker
       '
 
   taskiq_scheduler:
