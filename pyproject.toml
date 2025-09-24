@@ -6,6 +6,7 @@ readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
     "alembic>=1.16.5",
+    "asgi-lifespan>=2.1.0",
     "asyncpg>=0.30.0",
     "dishka>=1.7.1",
     "dotenv>=0.9.9",
