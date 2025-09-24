@@ -5,6 +5,7 @@ from taskiq_redis import ListRedisScheduleSource
 
 from src.infrastructure.config.config_loader import load_forward_from_dotenv_file
 
+
 config = load_forward_from_dotenv_file()
 broker = AioPikaBroker(config.rabbitmq)
 
@@ -16,5 +17,5 @@ scheduler = TaskiqScheduler(
 
 
 @broker.on_event(TaskiqEvents.WORKER_STARTUP)
-async def startup(state: TaskiqState) -> None:  # noqa:ARG001
+async def startup(state: TaskiqState) -> None:
     await redis_source.startup()

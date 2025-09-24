@@ -29,7 +29,7 @@ class LoggerProvider(Provider):
         ]
 
         structlog.configure(
-            processors=processors,
+            processors=processors,  # type: ignore
             logger_factory=structlog.PrintLoggerFactory(),
             cache_logger_on_first_use=False,
         )

@@ -29,7 +29,7 @@ class LettersReader:
         ).select_from(letters)
 
         result = await self.session.execute(stmt)
-        return result.scalars().all()
+        return result.scalars().all()  # type: ignore[return-value]
 
     async def get_letter_by_email(self, *, email: str) -> Letter:
         stmt = select(
@@ -42,9 +42,9 @@ class LettersReader:
         ).select_from(letters).where(letters.c.email == email)
 
         result = await self.session.execute(stmt)
-        result = result.scalars().first()
+        result = result.scalars().first()  # type: ignore[assignment]
 
         if result is None:
-            raise ObjDoesNotExistsError(ErrorMessage.obj_does_not_exist.format(email))
+            raise ObjDoesNotExistsError(ErrorMessage.obj_does_not_exist.format(email=email))
 
-        return result
+        return result  # type: ignore[return-value]

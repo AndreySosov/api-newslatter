@@ -27,7 +27,7 @@ class LettersMapper:
         result = rows.mappings().first()
 
         if result is None:
-            raise ObjDoesNotExistsError(ErrorMessage.obj_does_not_exist.format(email))
+            raise ObjDoesNotExistsError(ErrorMessage.obj_does_not_exist.format(email=email))
 
         return RegularLetter(
             email=result.email,
