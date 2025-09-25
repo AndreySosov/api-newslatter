@@ -1,0 +1,20 @@
+services:
+  newsletter_http:
+    container_name: newsletter_http
+    env_file:
+      - .env
+    build: .
+    command: uvicorn src.presentation.http_api.main:app_factory --host 0.0.0.0 --port 8001 --reload --factory
+    ports:
+      - "8001:8001"
+
+  taskiq_scheduler:
+    container_name: taskiq_scheduler
+    build: .
+    command: sh -c "taskiq scheduler src.presentation.taskiq_api.main:scheduler -fsd"
+
+
+  taskiq_worker:
+    container_name: taskiq_worker
+    build: .
+    command: sh -c "taskiq worker src.presentation.taskiq_api.main:broker -fsd"

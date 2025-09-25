@@ -41,7 +41,7 @@ async def get_all_scheduled_letters(
 
 @router.get("/{email}/")
 @inject
-async def get_all_scheduled_letter_by_email(email: str, reader: FromDishka[LettersReader]):
+async def get_all_scheduled_letter_by_email(email: str, reader: FromDishka[LettersReader]) -> Letter:
     try:
         return await reader.get_letter_by_email(email=email)
     except ObjDoesNotExistsError:
