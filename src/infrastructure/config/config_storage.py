@@ -7,3 +7,8 @@ class Config:
     rabbitmq: str
     redis: str
     test: bool
+    mail_username: str
+    mail_password: str
+    mail_port: int
+    mail_server: str
+    mysql_uri: str

@@ -10,4 +10,9 @@ def config() -> Config:
         rabbitmq="amqp://guest:guest@test-rabbit:5672/",
         redis="redis://test-redis:6379/0",
         test=True,
+        mail_username="test_user@example.com",
+        mail_password="supersecret",
+        mail_port=587,
+        mail_server="smtp.testmail.local",
+        mysql_uri="mysql+aiomysql://user:password@test-mysql:3306/test_db",
     )

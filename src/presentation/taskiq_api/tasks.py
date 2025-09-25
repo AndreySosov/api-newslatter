@@ -31,7 +31,7 @@ def get_smtp_client() -> SmtpClient:
             MAIL_PORT=config.mail_port,
             MAIL_USERNAME=config.mail_username,
             MAIL_PASSWORD=config.mail_password,
-            MAIL_SERVER=config.mail_password
+            MAIL_SERVER=config.mail_server
         )
     )
 

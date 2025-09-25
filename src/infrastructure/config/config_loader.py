@@ -11,6 +11,11 @@ def load_config_from_env() -> Config:
         rabbitmq=os.environ["RABBITMQ_URL"],
         redis=os.environ["REDIS_URL"],
         test=os.environ.get("TESTS") == "true",
+        mail_username=os.environ["MAIL_USERNAME"],
+        mail_password=os.environ["MAIL_PASSWORD"],
+        mail_port=int(os.environ["MAIL_PORT"]),
+        mail_server=os.environ["MAIL_SERVER"],
+        mysql_uri=os.environ["MYSQL_URI"],
     )
 
 
