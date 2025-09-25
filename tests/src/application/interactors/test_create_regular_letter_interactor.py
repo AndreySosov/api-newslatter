@@ -17,6 +17,8 @@ async def test_create_regular_letter_interactor(
 ):
     dto = CreateLetterDTO(
         email="email",
+        liable_manager_name="liable_manager_name",
+        liable_manager_email="liable_manager_email",
         time_interval=time_interval
     )
 

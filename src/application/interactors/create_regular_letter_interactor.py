@@ -35,6 +35,8 @@ class CreateRegularLetterInteractor:
 
         letter_entity = RegularLetter(
             email=data.email,
+            liable_manager_name=data.liable_manager_name,
+            liable_manager_email=data.liable_manager_email,
             time_interval=data.time_interval,
             task_id=str(taskiq_task.schedule_id)
         )

@@ -18,6 +18,8 @@ async def test_remove_from_scheduling_interactor(
     await session.execute(
         insert(letters).values(
             email=email,
+            liable_manager_name="liable_manager_name",
+            liable_manager_email="liable_manager_email",
             time_interval="time",
             task_id=task.schedule_id
         )

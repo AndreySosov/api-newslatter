@@ -1,10 +1,10 @@
-from src.infrastructure.smtp.smtp_client import SmtpClient
-from src.presentation.taskiq_api.main import broker, config
-from src.application.interactors.send_letter_interactor import SendLetterInteractor
-from src.infrastructure.smtp.smtp_client import EmailConfig
-from src.infrastructure.mysql_price_list import PriceList
 from sqlalchemy import create_engine
+
 from src.application.dto.client import ClientInfoDto
+from src.application.interactors.send_letter_interactor import SendLetterInteractor
+from src.infrastructure.mysql_price_list import PriceList
+from src.infrastructure.smtp.smtp_client import EmailConfig, SmtpClient
+from src.presentation.taskiq_api.main import broker, config
 
 
 @broker.task
@@ -22,7 +22,6 @@ async def execute_regular_task(client_email: str, liable_manager_name: str, liab
 
     await interactor(client_info)
 
-    return
 
 
 def get_smtp_client() -> SmtpClient:

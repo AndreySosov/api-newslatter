@@ -10,6 +10,8 @@ from src.infrastructure.postgres.tables import letters
 class Letter(TypedDict):
     id: int
     email: str
+    liable_manager_name: str
+    liable_manager_email: str
     time_interval: str
     task_id: str
 
@@ -23,6 +25,8 @@ class LettersReader:
             func.json_build_object(
                 "id", letters.c.id,
                 "email", letters.c.email,
+                "liable_manager_name", letters.c.liable_manager_name,
+                "liable_manager_email", letters.c.liable_manager_email,
                 "time_interval", letters.c.time_interval,
                 "task_id", letters.c.task_id,
             )
@@ -36,6 +40,8 @@ class LettersReader:
             func.json_build_object(
                 "id", letters.c.id,
                 "email", letters.c.email,
+                "liable_manager_name", letters.c.liable_manager_name,
+                "liable_manager_email", letters.c.liable_manager_email,
                 "time_interval", letters.c.time_interval,
                 "task_id", letters.c.task_id,
             )

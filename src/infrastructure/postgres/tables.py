@@ -25,6 +25,16 @@ letters = Table(
         index=True,
     ),
     Column(
+        "liable_manager_name",
+        String,
+        nullable=False,
+    ),
+    Column(
+        "liable_manager_email",
+        String,
+        nullable=False,
+    ),
+    Column(
         "time_interval",
         String,
         nullable=False,

@@ -14,6 +14,8 @@ async def test_letters_reader_get_all_letters(reader, session, insert_several_le
         {
             "id": row.id,
             "email": row.email,
+            "liable_manager_email": row.liable_manager_email,
+            "liable_manager_name": row.liable_manager_name,
             "time_interval": row.time_interval,
             "task_id": row.task_id
         }
@@ -33,6 +35,8 @@ async def test_letters_reader_get_letter_by_email(reader, insert_several_letters
     assert get_by_email is not None
     assert get_by_email["id"] == first_one.id
     assert get_by_email["time_interval"] == first_one.time_interval
+    assert get_by_email["liable_manager_name"] == first_one.liable_manager_name
+    assert get_by_email["liable_manager_email"] == first_one.liable_manager_email
     assert get_by_email["task_id"] == first_one.task_id
 
 

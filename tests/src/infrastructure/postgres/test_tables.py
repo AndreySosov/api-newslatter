@@ -11,7 +11,7 @@ async def test_letters_table_exists(engine, logger):
     letters_table = metadata.tables.get("letters")
     assert letters_table is not None
 
-    expected_columns = {"id", "email", "time_interval", "task_id"}
+    expected_columns = {"id", "email", "time_interval", "task_id", "liable_manager_name", "liable_manager_email"}
     actual_columns = {col.name for col in letters_table.columns}
 
     assert expected_columns == actual_columns

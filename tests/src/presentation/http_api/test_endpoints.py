@@ -9,37 +9,40 @@ from src.infrastructure.postgres.tables import letters
 from src.presentation.taskiq_api.tasks import execute_regular_task
 
 
-@pytest.mark.asyncio
-async def test_add_new_letter_to_cron(client, session, logger):
+@pytest.fixture
+def letter_payload():
     payload = CreateLetterDTO(
         email="email",
+        liable_manager_name="liable_manager_name",
+        liable_manager_email="liable_manager_email",
         time_interval="3w"
     )
-    response = await client.post("/api/newsletter/", json=asdict(payload))
+    return asdict(payload)
+
+
+@pytest.mark.asyncio
+async def test_add_new_letter_to_cron(letter_payload, client, session, logger):
+    response = await client.post("/api/newsletter/", json=letter_payload)
     assert response.status_code == 200, response.content
     assert response.json()["status"] == "done"
     assert response.json()["msg"] == "created_successfully"
 
     rows = await session.execute(
-        select(letters).where(letters.c.email == payload.email)
+        select(letters).where(letters.c.email == letter_payload["email"])
     )
     result = rows.mappings().one()
     assert result is not None
-    assert result.time_interval == payload.time_interval
+    assert result.time_interval == letter_payload["time_interval"]
 
 
 @pytest.mark.asyncio
-async def test_add_new_letter_to_cron_smth_went_wrong(client):
+async def test_add_new_letter_to_cron_smth_went_wrong(letter_payload, client):
     with patch(
             "src.presentation.http_api.endpoints.CreateRegularLetterInteractor.__call__",
     ) as mocked_call:
         mocked_call.side_effect = Exception("something went wrong")
-        payload = {
-            "email": "test@example.com",
-            "time_interval": "daily"
-        }
 
-        response = await client.post("/api/newsletter/", json=payload)
+        response = await client.post("/api/newsletter/", json=letter_payload)
 
         assert response.status_code == 400
         data = response.json()
@@ -82,6 +85,8 @@ async def test_get_letter_by_email(client, insert_several_letters, session):
     expected = {
         "id": first_one.id,
         "email": first_one.email,
+        "liable_manager_name": first_one.liable_manager_name,
+        "liable_manager_email": first_one.liable_manager_email,
         "time_interval": first_one.time_interval,
         "task_id": first_one.task_id,
     }
@@ -104,6 +109,8 @@ async def test_remove_from_scheduling(client, session, redis_source):
     await session.execute(
         insert(letters).values(
             email=email,
+            liable_manager_name="liable_manager_name",
+            liable_manager_email="liable_manager_name",
             time_interval="time",
             task_id=task.schedule_id
         )
