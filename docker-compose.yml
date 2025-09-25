@@ -11,10 +11,14 @@ services:
   taskiq_scheduler:
     container_name: taskiq_scheduler
     build: .
+    env_file:
+      - .env
     command: sh -c "taskiq scheduler src.presentation.taskiq_api.main:scheduler -fsd"
 
 
   taskiq_worker:
     container_name: taskiq_worker
     build: .
+    env_file:
+      - .env
     command: sh -c "taskiq worker src.presentation.taskiq_api.main:broker -fsd"
