@@ -31,4 +31,6 @@ COPY --chown=app:app docker ./docker
 
 CMD ["/usr/bin/supervisord"]
 
+HEALTHCHECK --start-period=10s --interval=20s --timeout=20s --retries=3 CMD curl -f http://127.0.0.1:8000/health/ || exit 1
+
 EXPOSE 8000
