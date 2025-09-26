@@ -10,11 +10,16 @@ from src.application.interactors.remove_from_scheduling_interactor import Remove
 from src.infrastructure.exceptions import ObjDoesNotExistsError
 from src.infrastructure.reader.letters_reader import Letter, LettersReader
 
-
+health_router = APIRouter(prefix="")
 router = APIRouter(
     prefix="/api/newsletter",
     tags=["Relate to /api/newsletter"],
 )
+
+
+@health_router.get("/health/")
+async def health_check():
+    return JSONResponse({"status": "ok"}, status_code=200)
 
 
 @router.post("/")

@@ -140,3 +140,9 @@ async def test_remove_from_scheduling_smth_went_wrong(client):
         assert response.status_code == 400
         data = response.json()
         assert data["detail"] == "Server error"
+
+
+@pytest.mark.asyncio
+async def test_health_check(client):
+    response = await client.get("/health/")
+    assert response.status_code == 200, response.content

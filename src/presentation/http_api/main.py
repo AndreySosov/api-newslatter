@@ -6,7 +6,7 @@ from fastapi.responses import ORJSONResponse
 from src.infrastructure.config.config_loader import load_forward_from_dotenv_file
 from src.infrastructure.config.config_storage import Config
 from src.infrastructure.ioc_container import InteractorProvider, LoggerProvider, RedisProvider, SessionProvider
-from src.presentation.http_api.endpoints import router
+from src.presentation.http_api.endpoints import router, health_router
 
 
 def create_app() -> FastAPI:
@@ -17,6 +17,7 @@ def create_app() -> FastAPI:
         default_response_class=ORJSONResponse,
     )
     app.include_router(router)
+    app.include_router(health_router)
     return app
 
 
