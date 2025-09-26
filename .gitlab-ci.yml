@@ -1,0 +1,4 @@
+  include:
+  - project: 'crm-opt/shared'
+    ref: 'devops'
+    file: 'pipelines/.gitlab-ci.yml'
