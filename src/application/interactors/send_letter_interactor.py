@@ -40,14 +40,3 @@ class SendLetterInteractor:
             ),
             recipient=client.client_email
         )
-
-        self.smtp_client.send_mail(
-            _email_message=EmailMessage(
-                subject="Рассылка прайс листа",
-                text=self.email_text.format(
-                    client.liable_manager_name, client.liable_manager_email, client_email
-                ),
-                file=file_content
-            ),
-            recipient="sosov.a@olliver.ru"
-        )

@@ -47,15 +47,10 @@ async def test_send_letter_interactor(mocker, mock_smtp_client, mock_price_list,
     mock_price_list.get_price_list.assert_called_once()
     mock_to_excel.assert_called_once()
 
-    assert mock_smtp_client.send_mail.call_count == 2
+    assert mock_smtp_client.send_mail.call_count == 1
 
     first_call_args = mock_smtp_client.send_mail.call_args_list[0][1]
     assert first_call_args["recipient"] == client_info.client_email
     email_msg: EmailMessage = first_call_args["_email_message"]
     assert client_info.liable_manager_name in email_msg.text
     assert b"fake_file_content" == email_msg.file
-
-    second_call_args = mock_smtp_client.send_mail.call_args_list[1][1]
-    assert second_call_args["recipient"] == "sosov.a@olliver.ru"
-    email_msg2: EmailMessage = second_call_args["_email_message"]
-    assert client_info.liable_manager_name in email_msg2.text
