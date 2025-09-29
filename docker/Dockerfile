@@ -16,6 +16,7 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
 RUN pip install uv
 
 COPY pyproject.toml .
+COPY alembic.ini .
 
 RUN uv pip install --system -r pyproject.toml
 
