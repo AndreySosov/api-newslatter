@@ -17,6 +17,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 RUN pip install uv
 
 COPY pyproject.toml .
+COPY alembic.ini .
 
 RUN uv pip install --system -r pyproject.toml
 

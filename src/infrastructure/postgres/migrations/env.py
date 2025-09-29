@@ -10,7 +10,7 @@ from src.infrastructure.postgres.tables import metadata
 
 load_dotenv()
 
-DATABASE_DSN = os.getenv("DATABASE_DSN")
+DATABASE_DSN = os.getenv("ALEMBIC_DSN")
 
 config = context.config
 config.set_main_option("sqlalchemy.url", DATABASE_DSN)
