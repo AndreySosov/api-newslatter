@@ -5,7 +5,10 @@ from pathlib import Path
 from src.application.dto.client import ClientInfoDto
 from src.infrastructure.mysql_price_list import PriceList
 from src.infrastructure.smtp.smtp_client import EmailMessage, SmtpClient
+import structlog
 
+
+logger = structlog.get_logger()
 
 class SendLetterInteractor:
     email_text = "С уважением {}, обратный email для связи {}"
@@ -19,7 +22,8 @@ class SendLetterInteractor:
         self.price_list = price_list
 
     async def __call__(self, client: ClientInfoDto):
-        df_price_list = self.price_list.get_price_list()
+        df_price_list = await self.price_list.get_price_list()
+        logger.info(df_price_list)
         client_email = re.sub(r"\W", "_", client.client_email)
         file_name = f"price_list_{client_email}.xlsx"
 

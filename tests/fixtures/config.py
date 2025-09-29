@@ -14,5 +14,5 @@ def config() -> Config:
         mail_password="supersecret",
         mail_port=587,
         mail_server="smtp.testmail.local",
-        mysql_uri="mysql+aiomysql://user:password@test-mysql:3306/test_db",
+        mysql_uri="mysql+aiomysql://crm:5Q2M07BKPP5rOfo4uQsE0ZRe6rE9VBvf@percona:3306/db_alikson_old/test_db",
     )

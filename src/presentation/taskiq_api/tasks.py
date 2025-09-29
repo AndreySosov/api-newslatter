@@ -1,5 +1,5 @@
 from sqlalchemy import create_engine
-
+from sqlalchemy.ext.asyncio import create_async_engine
 from src.application.dto.client import ClientInfoDto
 from src.application.interactors.send_letter_interactor import SendLetterInteractor
 from src.infrastructure.mysql_price_list import PriceList
@@ -37,5 +37,5 @@ def get_smtp_client() -> SmtpClient:
 
 def get_price_list():
     return PriceList(
-        engine=create_engine(config.mysql_uri),
+        engine=create_async_engine(config.mysql_uri),
     )

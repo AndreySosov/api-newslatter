@@ -1,12 +1,14 @@
 import pandas as pd  # type: ignore[import]
 
+from sqlalchemy import text
+
 
 class PriceList:
 
     def __init__(self, engine):
         self.engine = engine
 
-    def get_price_list(self) -> pd.DataFrame:
+    async def get_price_list(self) -> pd.DataFrame:
         # get price list only for МКС ООО and ПК ООО
         # only products on stock and with price > 0, count > 0
         sql = """SELECT tS.stock_name                                                     AS stock_name, \
@@ -168,22 +170,26 @@ class PriceList:
                      product_description_name; \
               """
 
-        with self.engine.connect() as conn:
-            df_price_list = pd.read_sql(
-                sql=sql,
-                con=conn,
-                columns=[
-                    "stock_name",
-                    "product_id",
-                    "product_description_name",
-                    "brand_name",
-                    "product_partno",
-                    "product_name",
-                    "product_barcodes",
-                    "product_count",
-                    "price"
-                ]
-            )
+        # with self.engine.connect() as conn:
+        #     df_price_list = pd.read_sql(
+        #         sql=sql,
+        #         con=conn,
+        #         columns=[
+        #             "stock_name",
+        #             "product_id",
+        #             "product_description_name",
+        #             "brand_name",
+        #             "product_partno",
+        #             "product_name",
+        #             "product_barcodes",
+        #             "product_count",
+        #             "price"
+        #         ]
+        #     )
+        async with self.engine.connect() as conn:
+            result = await conn.execute(text(sql))
+            rows = result.mappings().all()
+            df_price_list = pd.DataFrame(rows)
 
         # translate product_count to *
         df_price_list["product_count"] = df_price_list["product_count"].apply(lambda _count: self.lurk_count(_count))

@@ -1,10 +1,16 @@
-import pandas as pd # type: ignore [import-untyped]
+import pandas as pd  # type: ignore [import-untyped]
 import pytest
 from unittest.mock import patch, MagicMock
 
 from src.infrastructure.mysql_price_list import PriceList
+from sqlalchemy import create_engine
 
-
+from sqlalchemy.ext.asyncio import (
+    AsyncEngine,
+    AsyncSession,
+    async_sessionmaker,
+    create_async_engine,
+)
 @pytest.mark.parametrize(
     "count, expected",
     [
@@ -76,3 +82,11 @@ def test_get_price_list_transforms_dataframe(mock_read_sql):
     ]
     assert result_df.loc[0, "Кол-во"] == "**"
     assert result_df.loc[0, "Цена"] == 45000
+
+
+@pytest.mark.asyncio
+async def test_get_price_list_real_case(config, logger):
+    engine = create_async_engine(config.mysql_uri)
+    interact = PriceList(engine=engine)
+    result = await interact.get_price_list()
+    logger.info(result)
