@@ -74,7 +74,7 @@ class PriceList:
                      tPROD.product_id ) tP
                      LEFT JOIN (
                  SELECT
-                     tSO.stock_uid AS stock_uid, tSOP.product_id AS product_id, SUM (tSOP.product_count) AS product_count, SUM (IF(tSOP.assignment_uid = '', 0, tSOP.product_count)) AS product_reserve, DATEDIFF(tSO.date_delivery, NOW()) AS days, tSOP.product_price AS product_price, tSOP.product_price_sum AS product_price_sum
+                     tSO.stock_uid AS stock_uid, tSOP.product_id AS product_id, SUM(tSOP.product_count) AS product_count, SUM (IF(tSOP.assignment_uid = '', 0, tSOP.product_count)) AS product_reserve, DATEDIFF(tSO.date_delivery, NOW()) AS days, tSOP.product_price AS product_price, tSOP.product_price_sum AS product_price_sum
                  FROM
                      supplier_orders tSO
                      LEFT JOIN supplier_orders_products tSOP \
