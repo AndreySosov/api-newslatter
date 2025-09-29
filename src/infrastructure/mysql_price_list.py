@@ -104,10 +104,10 @@ class PriceList:
                      LEFT JOIN (
                      SELECT
                      tPL.product_id AS product_id,
-                     SUM (IF(tPL.price_list_type_id = 1, tPL.price, 0)) AS price_vendor,
-                     SUM (IF(tPL.price_list_type_id = 17, tPL.price, 0)) AS price_zak,
-                     SUM (IF(tPL.price_list_type_id = 22, tPL.price, 0)) AS price_sale,
-                     SUM (IF(tPL.price_list_type_id = 42, tPL.price, 0)) AS price_arrival
+                     SUM(IF(tPL.price_list_type_id = 1, tPL.price, 0)) AS price_vendor,
+                     SUM(IF(tPL.price_list_type_id = 17, tPL.price, 0)) AS price_zak,
+                     SUM(IF(tPL.price_list_type_id = 22, tPL.price, 0)) AS price_sale,
+                     SUM(IF(tPL.price_list_type_id = 42, tPL.price, 0)) AS price_arrival
                      FROM
                      price_list tPL
                      WHERE
