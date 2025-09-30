@@ -1,16 +1,70 @@
 import pandas as pd  # type: ignore [import-untyped]
 import pytest
-from unittest.mock import patch, MagicMock
+from unittest.mock import AsyncMock, MagicMock, patch
 
 from src.infrastructure.mysql_price_list import PriceList
-from sqlalchemy import create_engine
 
-from sqlalchemy.ext.asyncio import (
-    AsyncEngine,
-    AsyncSession,
-    async_sessionmaker,
-    create_async_engine,
-)
+
+@pytest.mark.asyncio
+async def test_get_price_list_transforms_dataframe():
+    fake_rows = [
+        {
+            "stock_name": "Основной ПК Горбушка",
+            "product_id": "p1",
+            "product_description_name": "CPU",
+            "brand_name": "Intel",
+            "product_partno": "i7-9700K",
+            "product_name": "Intel Core i7",
+            "product_barcodes": "123456",
+            "product_count": 15,
+            "price": 1000,
+        },
+        {
+            "stock_name": "Основной МКС Добролюбова",
+            "product_id": "p2",
+            "product_description_name": "GPU",
+            "brand_name": "NVIDIA",
+            "product_partno": "RTX-3080",
+            "product_name": "GeForce RTX 3080",
+            "product_barcodes": "654321",
+            "product_count": 3,
+            "price": 2000,
+        },
+    ]
+
+    mock_result = MagicMock()
+    mock_result.mappings.return_value.all.return_value = fake_rows
+
+    mock_conn = AsyncMock()
+    mock_conn.execute.return_value = mock_result
+
+    mock_engine = MagicMock()
+    mock_engine.connect.return_value.__aenter__.return_value = mock_conn
+    mock_engine.connect.return_value.__aexit__.return_value = False
+
+    price_list = PriceList(mock_engine)
+
+    df: pd.DataFrame = await price_list.get_price_list()
+
+    assert isinstance(df, pd.DataFrame)
+    assert set(df.columns) == {
+        "Склад",
+        "Артикул",
+        "Тип",
+        "Бренд",
+        "Партномер",
+        "Название",
+        "Штрихкод",
+        "Кол-во",
+        "Цена",
+    }
+
+    assert df.loc[df["Артикул"] == "p1", "Кол-во"].iloc[0] == "**"
+    assert df.loc[df["Артикул"] == "p2", "Кол-во"].iloc[0] == "*"
+
+    mock_conn.execute.assert_called_once()
+
+
 @pytest.mark.parametrize(
     "count, expected",
     [
@@ -25,68 +79,3 @@ from sqlalchemy.ext.asyncio import (
 )
 def test_lurk_count(count, expected):
     assert PriceList.lurk_count(count) == expected
-
-
-@patch("src.infrastructure.mysql_price_list.pd.read_sql")
-def test_get_price_list_transforms_dataframe(mock_read_sql):
-    fake_df = pd.DataFrame(
-        [
-            {
-                "stock_name": "Основной ПК Горбушка",
-                "product_id": 123,
-                "product_description_name": "Ноутбук",
-                "brand_name": "Lenovo",
-                "product_partno": "ABC123",
-                "product_name": "IdeaPad",
-                "product_barcodes": "111222333",
-                "product_count": 15,
-                "price": 45000,
-            }
-        ]
-    )
-    mock_read_sql.return_value = fake_df
-
-    fake_engine = MagicMock()
-    fake_conn = MagicMock()
-    fake_engine.connect.return_value.__enter__.return_value = fake_conn
-
-    price_list = PriceList(engine=fake_engine)
-    result_df = price_list.get_price_list()
-
-    mock_read_sql.assert_called_once()
-    _, kwargs = mock_read_sql.call_args
-    assert "sql" in kwargs
-    assert kwargs["con"] == fake_conn
-    assert kwargs["columns"] == [
-        "stock_name",
-        "product_id",
-        "product_description_name",
-        "brand_name",
-        "product_partno",
-        "product_name",
-        "product_barcodes",
-        "product_count",
-        "price",
-    ]
-
-    assert list(result_df.columns) == [
-        "Склад",
-        "Артикул",
-        "Тип",
-        "Бренд",
-        "Партномер",
-        "Название",
-        "Штрихкод",
-        "Кол-во",
-        "Цена",
-    ]
-    assert result_df.loc[0, "Кол-во"] == "**"
-    assert result_df.loc[0, "Цена"] == 45000
-
-
-@pytest.mark.asyncio
-async def test_get_price_list_real_case(config, logger):
-    engine = create_async_engine(config.mysql_uri)
-    interact = PriceList(engine=engine)
-    result = await interact.get_price_list()
-    logger.info(result)

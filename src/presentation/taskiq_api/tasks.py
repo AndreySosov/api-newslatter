@@ -6,6 +6,10 @@ from src.infrastructure.mysql_price_list import PriceList
 from src.infrastructure.smtp.smtp_client import EmailConfig, SmtpClient
 from src.presentation.taskiq_api.main import broker, config
 
+import structlog
+
+logger = structlog.get_logger()
+
 
 @broker.task
 async def execute_regular_task(*, client_email: str, liable_manager_name: str, liable_manager_email: str):
@@ -21,7 +25,7 @@ async def execute_regular_task(*, client_email: str, liable_manager_name: str, l
     )
 
     await interactor(client_info)
-
+    logger.info("successfully published")
 
 
 def get_smtp_client() -> SmtpClient:

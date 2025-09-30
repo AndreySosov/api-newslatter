@@ -1,5 +1,8 @@
 import pytest
 from src.infrastructure.smtp.smtp_client import SmtpClient, EmailConfig, EmailMessage
+import io
+import pytest
+import pandas as pd
 
 
 @pytest.fixture
@@ -53,3 +56,29 @@ def test_send_mail_calls_login_and_send_message(smtp_client, email_message, mock
     assert sent_msg['Subject'] == email_message.subject
     assert sent_msg['From'] == smtp_client.config.MAIL_USERNAME
     assert sent_msg['To'] == recipient
+
+
+@pytest.mark.skip
+def test_smtp_client(logger):
+    client = EmailConfig(
+        MAIL_USERNAME="newsaletter@alikson.ru",
+        MAIL_PASSWORD="BwT25<hrhK",
+        MAIL_PORT=587,
+        MAIL_SERVER="iredmail.alikson.ru",
+    )
+    df = pd.DataFrame({"col1": [1, 2, 3], "col2": ["a", "b", "c"]})
+    buffer = io.BytesIO()
+    df.to_excel(buffer, index=False)
+    buffer.seek(0)
+
+    client = SmtpClient(client)
+
+    email = EmailMessage(
+        subject="Тестовое письмо с Excel",
+        text="Привет, вот тебе Excel прямо из теста!",
+        file=buffer.read(),
+    )
+    logger.info("отправляю")
+    # --- отправляем ---
+    client.send_mail(email, "vanogalen@yandex.ru")
+    logger.info("отправил")
