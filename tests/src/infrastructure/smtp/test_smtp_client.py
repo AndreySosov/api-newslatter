@@ -1,8 +1,7 @@
-import pytest
 from src.infrastructure.smtp.smtp_client import SmtpClient, EmailConfig, EmailMessage
 import io
 import pytest
-import pandas as pd
+import pandas as pd  # type: ignore [import-untyped]
 
 
 @pytest.fixture

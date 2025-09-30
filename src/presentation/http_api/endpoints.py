@@ -4,12 +4,13 @@ from dishka.integrations.fastapi import inject
 from fastapi import APIRouter, HTTPException
 from fastapi.responses import JSONResponse
 
-from src.presentation.taskiq_api.tasks import execute_regular_task, broker
 from src.application.dto.regular_letter import CreateLetterDTO
 from src.application.interactors.create_regular_letter_interactor import CreateRegularLetterInteractor
 from src.application.interactors.remove_from_scheduling_interactor import RemoveFromSchedulingInteractor
 from src.infrastructure.exceptions import ObjDoesNotExistsError
 from src.infrastructure.reader.letters_reader import Letter, LettersReader
+from src.presentation.taskiq_api.tasks import broker, execute_regular_task
+
 
 health_router = APIRouter(prefix="", tags=["health"])
 router = APIRouter(

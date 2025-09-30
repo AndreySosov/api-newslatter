@@ -2,10 +2,11 @@ import re
 from contextlib import suppress
 from pathlib import Path
 
+import structlog
+
 from src.application.dto.client import ClientInfoDto
 from src.infrastructure.mysql_price_list import PriceList
 from src.infrastructure.smtp.smtp_client import EmailMessage, SmtpClient
-import structlog
 
 
 logger = structlog.get_logger()

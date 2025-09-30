@@ -1,12 +1,12 @@
-from sqlalchemy import create_engine
+import structlog
 from sqlalchemy.ext.asyncio import create_async_engine
+
 from src.application.dto.client import ClientInfoDto
 from src.application.interactors.send_letter_interactor import SendLetterInteractor
 from src.infrastructure.mysql_price_list import PriceList
 from src.infrastructure.smtp.smtp_client import EmailConfig, SmtpClient
 from src.presentation.taskiq_api.main import broker, config
 
-import structlog
 
 logger = structlog.get_logger()
 
