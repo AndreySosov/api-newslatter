@@ -9,7 +9,8 @@ from src.application.interactors.create_regular_letter_interactor import CreateR
 from src.application.interactors.remove_from_scheduling_interactor import RemoveFromSchedulingInteractor
 from src.infrastructure.exceptions import ObjDoesNotExistsError
 from src.infrastructure.reader.letters_reader import Letter, LettersReader
-from src.presentation.taskiq_api.tasks import broker, execute_regular_task
+from src.presentation.taskiq_api.main import broker
+from src.presentation.taskiq_api.tasks import execute_regular_task
 
 
 health_router = APIRouter(prefix="", tags=["health"])
@@ -20,7 +21,7 @@ router = APIRouter(
 
 
 @health_router.get("/health/")
-async def health_check():
+async def health_check() -> JSONResponse:
     return JSONResponse({"status": "ok"}, status_code=200)
 
 
@@ -29,7 +30,7 @@ async def health_check():
 async def add_new_letter_to_cron(
         payload: CreateLetterDTO, interactor: FromDishka[CreateRegularLetterInteractor],
         logger: FromDishka[structlog.BoundLogger]
-):
+) -> JSONResponse:
     try:
         await interactor(payload)
         return JSONResponse({"status": "done", "msg": "created_successfully"}, status_code=200)
@@ -60,7 +61,7 @@ async def get_all_scheduled_letter_by_email(email: str, reader: FromDishka[Lette
 async def remove_from_scheduling(
         email: str, interactor: FromDishka[RemoveFromSchedulingInteractor],
         logger: FromDishka[structlog.BoundLogger]
-):
+) -> JSONResponse:
     try:
         await interactor(email=email)
         return JSONResponse({"status": "done"}, status_code=200)
@@ -73,7 +74,7 @@ async def remove_from_scheduling(
 
 @health_router.post("/test/")
 @inject
-async def takiqkick():
+async def takiqkick() -> JSONResponse:
     await broker.startup()
     await execute_regular_task.kiq(
         client_email="vanogalen@yandex.ru",

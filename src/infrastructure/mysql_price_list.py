@@ -1,11 +1,12 @@
-import pandas as pd  # type: ignore[import]
+import pandas as pd
 
 from sqlalchemy import text
+from sqlalchemy.ext.asyncio import AsyncEngine
 
 
 class PriceList:
 
-    def __init__(self, engine):
+    def __init__(self, engine: AsyncEngine):
         self.engine = engine
 
     async def get_price_list(self) -> pd.DataFrame:
@@ -74,7 +75,7 @@ class PriceList:
                      tPROD.product_id ) tP
                      LEFT JOIN (
                  SELECT
-                     tSO.stock_uid AS stock_uid, tSOP.product_id AS product_id, SUM(tSOP.product_count) AS product_count, SUM(IF(tSOP.assignment_uid = '', 0, tSOP.product_count)) AS product_reserve, DATEDIFF(tSO.date_delivery, NOW()) AS days, tSOP.product_price AS product_price, tSOP.product_price_sum AS product_price_sum
+                     tSO.stock_uid AS stock_uid, tSOP.product_id AS product_id, SUM (tSOP.product_count) AS product_count, SUM (IF(tSOP.assignment_uid = '', 0, tSOP.product_count)) AS product_reserve, DATEDIFF(tSO.date_delivery, NOW()) AS days, tSOP.product_price AS product_price, tSOP.product_price_sum AS product_price_sum
                  FROM
                      supplier_orders tSO
                      LEFT JOIN supplier_orders_products tSOP \
@@ -104,10 +105,10 @@ class PriceList:
                      LEFT JOIN (
                      SELECT
                      tPL.product_id AS product_id,
-                     SUM(IF(tPL.price_list_type_id = 1, tPL.price, 0)) AS price_vendor,
-                     SUM(IF(tPL.price_list_type_id = 17, tPL.price, 0)) AS price_zak,
-                     SUM(IF(tPL.price_list_type_id = 22, tPL.price, 0)) AS price_sale,
-                     SUM(IF(tPL.price_list_type_id = 42, tPL.price, 0)) AS price_arrival
+                     SUM (IF(tPL.price_list_type_id = 1, tPL.price, 0)) AS price_vendor,
+                     SUM (IF(tPL.price_list_type_id = 17, tPL.price, 0)) AS price_zak,
+                     SUM (IF(tPL.price_list_type_id = 22, tPL.price, 0)) AS price_sale,
+                     SUM (IF(tPL.price_list_type_id = 42, tPL.price, 0)) AS price_arrival
                      FROM
                      price_list tPL
                      WHERE

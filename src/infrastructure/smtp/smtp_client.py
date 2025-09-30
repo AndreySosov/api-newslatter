@@ -29,9 +29,9 @@ class SmtpClient:
         context = ssl.create_default_context()
         with smtplib.SMTP_SSL(self.config.MAIL_SERVER, self.config.MAIL_PORT, context=context) as server:
             server.login(self.config.MAIL_USERNAME, self.config.MAIL_PASSWORD)
-            server.send_message(self._serialize_email(_email_message, recipient))  # type: ignore[arg-type]
+            server.send_message(self._serialize_email(_email_message, recipient))
 
-    def _serialize_email(self, _email_message: EmailMessage, recipient: str) -> dict:
+    def _serialize_email(self, _email_message: EmailMessage, recipient: str) -> MIMEMultipart:
         msg = MIMEMultipart()
 
         msg["Subject"] = _email_message.subject
@@ -45,4 +45,4 @@ class SmtpClient:
         msg.attach(attach_text)
         msg.attach(attach_file)
 
-        return msg  # type: ignore[return-value]
+        return msg

@@ -18,7 +18,7 @@ class RemoveFromSchedulingInteractor:
         self.letters_mapper = letters_mapper
         self.redis_source = redis_source
 
-    async def __call__(self, *, email: str):
+    async def __call__(self, *, email: str) -> None:
         async with self.transaction_manager.transaction_context():
             letter = await self.letters_mapper.get_by_email(email=email)
 

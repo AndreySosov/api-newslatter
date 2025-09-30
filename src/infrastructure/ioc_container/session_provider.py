@@ -32,13 +32,13 @@ class SessionProvider(Provider):
         await engine.dispose()
 
     @provide(scope=Scope.APP)
-    async def session_poll(self, engine: AsyncEngine) -> async_sessionmaker:
+    async def session_poll(self, engine: AsyncEngine) -> async_sessionmaker[AsyncSession]:
         return async_sessionmaker(bind=engine, expire_on_commit=False)
 
     @provide(scope=Scope.REQUEST)
     async def get_session(
             self,
-            session_poll: async_sessionmaker,
+            session_poll: async_sessionmaker[AsyncSession]
     ) -> AsyncIterable[AsyncSession]:
         session = session_poll()
         yield session

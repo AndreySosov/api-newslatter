@@ -40,5 +40,5 @@ class LettersMapper:
             task_id=result.task_id,
         )
 
-    async def drop_by_email(self, *, email: str):
+    async def drop_by_email(self, *, email: str) -> None:
         await self.session.execute(delete(letters).where(letters.c.email == email))

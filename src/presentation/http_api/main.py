@@ -21,7 +21,7 @@ def create_app() -> FastAPI:
     return app
 
 
-def app_factory():
+def app_factory() -> FastAPI:
     config = load_forward_from_dotenv_file()
     app = create_app()
     container = make_async_container(

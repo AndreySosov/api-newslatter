@@ -12,7 +12,7 @@ logger = structlog.get_logger()
 
 
 @broker.task
-async def execute_regular_task(*, client_email: str, liable_manager_name: str, liable_manager_email: str):
+async def execute_regular_task(*, client_email: str, liable_manager_name: str, liable_manager_email: str) -> None:
     client_info = ClientInfoDto(
         client_email=client_email,
         liable_manager_name=liable_manager_name,
@@ -39,7 +39,7 @@ def get_smtp_client() -> SmtpClient:
     )
 
 
-def get_price_list():
+def get_price_list() -> PriceList:
     return PriceList(
         engine=create_async_engine(config.mysql_uri),
     )

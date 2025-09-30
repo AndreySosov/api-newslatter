@@ -25,7 +25,7 @@ class CreateRegularLetterInteractor:
         self.letters_mapper = letters_mapper
         self.redis_source = redis_source
 
-    async def __call__(self, data: CreateLetterDTO):
+    async def __call__(self, data: CreateLetterDTO) -> RegularLetter:
         cron_schedule = self._parse_time_interval(data.time_interval)
         self.logger.info(cron_schedule)
 
@@ -50,7 +50,7 @@ class CreateRegularLetterInteractor:
         return letter_entity
 
     @staticmethod
-    def _parse_time_interval(time_interval: str):
+    def _parse_time_interval(time_interval: str) -> str:
 
         match = re.compile(r"^(\d+)([wdh])$").match(time_interval.strip())
         if not match:
@@ -66,3 +66,5 @@ class CreateRegularLetterInteractor:
                 return f"0 0 */{num} * *"
             case "w":
                 return f"0 0 */{num * 7} * *"
+            case _:
+                raise CronFormatError(ErrorMessage.wrong_cron_format.value)

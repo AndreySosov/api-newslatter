@@ -18,11 +18,11 @@ class SendLetterInteractor:
             self,
             smtp_client: SmtpClient,
             price_list: PriceList,
-    ):
+    ) -> None:
         self.smtp_client = smtp_client
         self.price_list = price_list
 
-    async def __call__(self, client: ClientInfoDto):
+    async def __call__(self, client: ClientInfoDto) -> None:
         df_price_list = await self.price_list.get_price_list()
         logger.info(df_price_list)
         client_email = re.sub(r"\W", "_", client.client_email)
