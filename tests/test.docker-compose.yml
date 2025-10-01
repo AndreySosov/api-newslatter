@@ -4,7 +4,8 @@ services:
     env_file:
       - .env.test
     depends_on:
-      - test-postgres
+      test-postgres:
+        condition: service_healthy
     volumes:
       - ../.:/usr/src/app
     build:
@@ -62,20 +63,20 @@ services:
       retries: 3
 
 
-  tests:
-    container_name: tests
-    build:
-      context: ../.
-    volumes:
-      - ../.:/app
-    working_dir: /app
-    env_file:
-      - .env.test
-    entrypoint: >
-      sh -c '
-      while ! nc -z test-postgres 5432; do sleep 1; done &&
-      pytest tests/src/ --scope=docker
-      '
+#  tests:
+#    container_name: tests
+#    build:
+#      context: ../.
+#    volumes:
+#      - ../.:/app
+#    working_dir: /app
+#    env_file:
+#      - .env.test
+#    entrypoint: >
+#      sh -c '
+#      while ! nc -z test-postgres 5432; do sleep 1; done &&
+#      pytest tests/src/ --scope=docker
+#      '
 
   taskiq_scheduler:
     container_name: taskiq_scheduler

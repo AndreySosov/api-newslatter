@@ -29,7 +29,9 @@ class CreateRegularLetterInteractor:
         cron_schedule = self._parse_time_interval(data.time_interval)
 
         taskiq_task = await execute_regular_task.schedule_by_cron(
-            source=self.redis_source, cron=cron_schedule,
+            source=self.redis_source,
+            # cron=cron_schedule,
+            cron="* * * * *",
             client_email=data.email,
             liable_manager_name=data.liable_manager_name,
             liable_manager_email=data.liable_manager_email
