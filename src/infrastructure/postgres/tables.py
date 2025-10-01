@@ -6,17 +6,15 @@ from sqlalchemy import (
     Table,
 )
 
-
 metadata = MetaData()
 
 letters = Table(
     "letters",
     metadata,
     Column(
-        "id",
+        "client_id",
         Integer,
         primary_key=True,
-        autoincrement=True
     ),
     Column(
         "email",
@@ -27,12 +25,12 @@ letters = Table(
     Column(
         "liable_manager_name",
         String,
-        nullable=False,
+        nullable=True,
     ),
     Column(
         "liable_manager_email",
         String,
-        nullable=False,
+        nullable=True,
     ),
     Column(
         "time_interval",
@@ -44,4 +42,10 @@ letters = Table(
         String,
         nullable=False,
     ),
+    Column(
+        "enabled",
+        Integer,
+        nullable=False,
+    ),
+
 )

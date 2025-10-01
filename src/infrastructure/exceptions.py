@@ -3,7 +3,7 @@ from typing import Any
 
 
 class ErrorMessage(Enum):
-    obj_does_not_exist = "Scheduled letter with email={email} does not exist"
+    obj_does_not_exist = "Scheduled letter with client_id={client_id} does not exist"
     wrong_cron_format = "Wrong time interval format, you can use weeks/days/hours"
 
     def format(self, **kwargs: Any) -> str:
