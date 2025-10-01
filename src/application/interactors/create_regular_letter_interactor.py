@@ -5,7 +5,7 @@ from taskiq_redis import ListRedisScheduleSource
 
 from src.application.dto.regular_letter import CreateLetterDTO
 from src.domain.entities.regular_letter import RegularLetter
-from src.infrastructure.exceptions import CronFormatError, ErrorMessage
+from src.infrastructure.exceptions import CronFormatError, ErrorMessage, ObjDoesNotExistsError
 from src.infrastructure.postgres.letter_mapper import LettersMapper
 from src.infrastructure.postgres.transaction_manager import TransactionManager
 from src.presentation.taskiq_api.tasks import execute_regular_task
@@ -26,6 +26,7 @@ class CreateRegularLetterInteractor:
         self.redis_source = redis_source
 
     async def __call__(self, data: CreateLetterDTO) -> RegularLetter:
+
         cron_schedule = self._parse_time_interval(data.time_interval)
 
         taskiq_task = await execute_regular_task.schedule_by_cron(
@@ -47,6 +48,12 @@ class CreateRegularLetterInteractor:
         )
 
         async with self.transaction_manager.transaction_context():
+            try:
+                letter = await self.letters_mapper.get_by_client_id(client_id=data.client_id)
+                await self.redis_source.delete_schedule(letter.task_id)
+            except ObjDoesNotExistsError:
+                pass
+
             await self.letters_mapper.create(data=letter_entity)
 
         return letter_entity
