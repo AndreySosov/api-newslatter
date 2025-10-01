@@ -52,7 +52,7 @@ async def get_all_scheduled_letter_by_client_id(client_id: int, reader: FromDish
     try:
         return await reader.get_letter_by_client_id(client_id=client_id)
     except ObjDoesNotExistsError:
-        raise HTTPException(status_code=400, detail="does not exist")
+        raise HTTPException(status_code=404, detail="does not exist")
 
 
 @router.delete("/{client_id}/")

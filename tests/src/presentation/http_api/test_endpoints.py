@@ -98,9 +98,9 @@ async def test_get_letter_by_client_id(client, insert_several_letters, session):
 
 
 @pytest.mark.asyncio
-async def test_get_letter_by_client_id_fake_email(client):
+async def test_get_letter_by_client_id_fake_client_id(client):
     response = await client.get("/api/newsletter/12/")
-    assert response.status_code == 400
+    assert response.status_code == 404
     assert response.json()["detail"] == "does not exist"
 
 
