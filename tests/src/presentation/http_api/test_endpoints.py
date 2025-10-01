@@ -1,3 +1,4 @@
+import random
 from dataclasses import asdict
 from unittest.mock import patch
 
@@ -12,10 +13,12 @@ from src.presentation.taskiq_api.tasks import execute_regular_task
 @pytest.fixture
 def letter_payload():
     payload = CreateLetterDTO(
+        client_id=random.randint(1, 100),
         email="email",
         liable_manager_name="liable_manager_name",
         liable_manager_email="liable_manager_email",
-        time_interval="3w"
+        time_interval="3w",
+        enabled=1
     )
     return asdict(payload)
 
@@ -74,28 +77,29 @@ async def test_list_all_scheduled_letters_empty_list(client):
 
 
 @pytest.mark.asyncio
-async def test_get_letter_by_email(client, insert_several_letters, session):
+async def test_get_letter_by_client_id(client, insert_several_letters, session):
     rows = await session.execute(select(letters))
     first_one = rows.mappings().first()
-    email = first_one.email
+    client_id = first_one.client_id
 
-    response = await client.get(f"/api/newsletter/{email}/")
+    response = await client.get(f"/api/newsletter/{client_id}/")
     assert response.status_code == 200, response.content
 
     expected = {
-        "id": first_one.id,
+        "client_id": first_one.client_id,
         "email": first_one.email,
         "liable_manager_name": first_one.liable_manager_name,
         "liable_manager_email": first_one.liable_manager_email,
         "time_interval": first_one.time_interval,
         "task_id": first_one.task_id,
+        "enabled": first_one.enabled,
     }
     assert expected == response.json()
 
 
 @pytest.mark.asyncio
-async def test_get_letter_by_email_fake_email(client):
-    response = await client.get("/api/newsletter/fake/")
+async def test_get_letter_by_client_id_fake_email(client):
+    response = await client.get("/api/newsletter/12/")
     assert response.status_code == 400
     assert response.json()["detail"] == "does not exist"
 
@@ -106,24 +110,27 @@ async def test_remove_from_scheduling(client, session, redis_source):
         source=redis_source, cron="* * * * *",
     )
     email = "fake email"
+    client_id = random.randint(1, 100)
     await session.execute(
         insert(letters).values(
+            client_id=client_id,
             email=email,
             liable_manager_name="liable_manager_name",
             liable_manager_email="liable_manager_name",
             time_interval="time",
-            task_id=task.schedule_id
+            task_id=task.schedule_id,
+            enabled=1
         )
     )
     await session.commit()
 
-    response = await client.delete(f"/api/newsletter/{email}/")
+    response = await client.delete(f"/api/newsletter/{client_id}/")
     assert response.status_code == 200, response.content
 
 
 @pytest.mark.asyncio
-async def test_remove_from_scheduling_email_does_not_exist(client):
-    response = await client.delete("/api/newsletter/some_email/")
+async def test_remove_from_scheduling_client_id_does_not_exist(client):
+    response = await client.delete("/api/newsletter/12/")
     assert response.status_code == 400, response.content
     assert response.json()["detail"] == "does not exist"
 
@@ -135,7 +142,7 @@ async def test_remove_from_scheduling_smth_went_wrong(client):
     ) as mocked_call:
         mocked_call.side_effect = Exception("something went wrong")
 
-        response = await client.delete("/api/newsletter/some_email/")
+        response = await client.delete("/api/newsletter/12/")
 
         assert response.status_code == 400
         data = response.json()

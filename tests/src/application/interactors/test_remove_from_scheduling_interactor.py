@@ -1,3 +1,5 @@
+import random
+
 import pytest
 from sqlalchemy import insert, select
 
@@ -15,13 +17,16 @@ async def test_remove_from_scheduling_interactor(
         source=redis_source, cron="* * * * *",
     )
     email = "fake email"
+    client_id = random.randint(1, 100)
     await session.execute(
         insert(letters).values(
+            client_id=client_id,
             email=email,
             liable_manager_name="liable_manager_name",
             liable_manager_email="liable_manager_email",
             time_interval="time",
-            task_id=task.schedule_id
+            task_id=task.schedule_id,
+            enabled=1,
         )
     )
     await session.commit()
@@ -33,8 +38,9 @@ async def test_remove_from_scheduling_interactor(
         letters_mapper=letters_mapper,
     )
 
-    await interactor(email=email)
+    await interactor(client_id=client_id)
 
     rows = await session.execute(select(letters).where(letters.c.email == email))
     result = rows.mappings().first()
-    assert result is None
+    assert result is not None
+    assert result.enabled is 0

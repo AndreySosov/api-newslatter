@@ -27,7 +27,6 @@ class CreateRegularLetterInteractor:
 
     async def __call__(self, data: CreateLetterDTO) -> RegularLetter:
         cron_schedule = self._parse_time_interval(data.time_interval)
-        self.logger.info(cron_schedule)
 
         taskiq_task = await execute_regular_task.schedule_by_cron(
             source=self.redis_source, cron=cron_schedule,
@@ -37,11 +36,13 @@ class CreateRegularLetterInteractor:
         )
 
         letter_entity = RegularLetter(
+            client_id=data.client_id,
             email=data.email,
             liable_manager_name=data.liable_manager_name,
             liable_manager_email=data.liable_manager_email,
             time_interval=data.time_interval,
-            task_id=str(taskiq_task.schedule_id)
+            task_id=str(taskiq_task.schedule_id),
+            enabled=data.enabled,
         )
 
         async with self.transaction_manager.transaction_context():

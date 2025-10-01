@@ -1,3 +1,5 @@
+import random
+
 import pytest
 from sqlalchemy import select
 
@@ -16,10 +18,12 @@ async def test_create_regular_letter_interactor(
         logger, transaction_manager, letters_mapper, session, redis_source, time_interval
 ):
     dto = CreateLetterDTO(
+        client_id=random.randint(1, 100),
         email="email",
         liable_manager_name="liable_manager_name",
         liable_manager_email="liable_manager_email",
-        time_interval=time_interval
+        time_interval=time_interval,
+        enabled=1,
     )
 
     interactor = CreateRegularLetterInteractor(
@@ -41,3 +45,5 @@ async def test_create_regular_letter_interactor(
     assert result[0].email == dto.email
     assert result[0].time_interval == dto.time_interval
     assert result[0].task_id == created.task_id
+    logger.info(result[0].task_id.split())
+

@@ -12,7 +12,6 @@ from src.infrastructure.reader.letters_reader import Letter, LettersReader
 from src.presentation.taskiq_api.main import broker
 from src.presentation.taskiq_api.tasks import execute_regular_task
 
-
 health_router = APIRouter(prefix="", tags=["health"])
 router = APIRouter(
     prefix="/api/newsletter",
@@ -47,38 +46,26 @@ async def get_all_scheduled_letters(
     return await reader.get_all_letters()
 
 
-@router.get("/{email}/")
+@router.get("/{client_id}/")
 @inject
-async def get_all_scheduled_letter_by_email(email: str, reader: FromDishka[LettersReader]) -> Letter:
+async def get_all_scheduled_letter_by_client_id(client_id: int, reader: FromDishka[LettersReader]) -> Letter:
     try:
-        return await reader.get_letter_by_email(email=email)
+        return await reader.get_letter_by_client_id(client_id=client_id)
     except ObjDoesNotExistsError:
         raise HTTPException(status_code=400, detail="does not exist")
 
 
-@router.delete("/{email}/")
+@router.delete("/{client_id}/")
 @inject
 async def remove_from_scheduling(
-        email: str, interactor: FromDishka[RemoveFromSchedulingInteractor],
+        client_id: int, interactor: FromDishka[RemoveFromSchedulingInteractor],
         logger: FromDishka[structlog.BoundLogger]
 ) -> JSONResponse:
     try:
-        await interactor(email=email)
+        await interactor(client_id=client_id)
         return JSONResponse({"status": "done"}, status_code=200)
     except ObjDoesNotExistsError:
         raise HTTPException(status_code=400, detail="does not exist")
     except Exception:
         logger.exception("smth went wrong")
         raise HTTPException(status_code=400, detail="Server error")
-
-
-@health_router.post("/test/")
-@inject
-async def takiqkick() -> JSONResponse:
-    await broker.startup()
-    await execute_regular_task.kiq(
-        client_email="vanogalen@yandex.ru",
-        liable_manager_name="name",
-        liable_manager_email="test@t.com"
-    )
-    return JSONResponse({"status": "done"}, status_code=200)

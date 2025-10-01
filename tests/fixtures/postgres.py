@@ -57,11 +57,13 @@ async def insert_several_letters(session):
     for _ in range(fake_letters_amount):
         await session.execute(
             insert(letters).values(
+                client_id=random.randint(1, 1000),
                 email=fake.email(),
                 liable_manager_name=fake.name(),
                 liable_manager_email=fake.email(),
                 time_interval=fake.word(),
-                task_id=str(fake.uuid4())
+                task_id=str(fake.uuid4()),
+                enabled=1
             )
         )
     await session.commit()
