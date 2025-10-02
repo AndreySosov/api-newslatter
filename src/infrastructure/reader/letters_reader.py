@@ -10,8 +10,8 @@ from src.infrastructure.postgres.tables import letters
 class Letter(TypedDict):
     client_id: int
     email: str
-    liable_manager_name: str
-    liable_manager_email: str
+    liable_manager_name: str | None
+    liable_manager_email: str | None
     time_interval: str
     task_id: str
     enabled: int

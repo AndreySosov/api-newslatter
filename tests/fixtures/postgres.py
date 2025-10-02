@@ -62,8 +62,8 @@ async def insert_several_letters(session):
             insert(letters).values(
                 client_id=random.randint(1, 1000),
                 email=fake.email(),
-                liable_manager_name=fake.name(),
-                liable_manager_email=fake.email(),
+                liable_manager_name=None,
+                liable_manager_email=None,
                 time_interval=fake.word(),
                 task_id=str(fake.uuid4()),
                 enabled=1
