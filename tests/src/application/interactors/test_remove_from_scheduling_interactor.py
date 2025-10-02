@@ -43,4 +43,4 @@ async def test_remove_from_scheduling_interactor(
     rows = await session.execute(select(letters).where(letters.c.email == email))
     result = rows.mappings().first()
     assert result is not None
-    assert result.enabled is 0
+    assert result.enabled == 0

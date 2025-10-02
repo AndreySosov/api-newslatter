@@ -33,7 +33,7 @@ def mock_price_list():
 async def test_send_letter_interactor(mocker, mock_smtp_client, mock_price_list, client_info):
     mock_to_excel = mocker.patch.object(mock_price_list.get_price_list.return_value, "to_excel")
 
-    mock_open = mocker.patch("builtins.open", mocker.mock_open(read_data=b"fake_file_content"))
+    mocker.patch("builtins.open", mocker.mock_open(read_data=b"fake_file_content"))
 
     mocker.patch("os.remove")
 

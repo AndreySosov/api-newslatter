@@ -3,8 +3,20 @@ import pytest
 from src.infrastructure.config.config_storage import Config
 
 
-@pytest.fixture
-def config() -> Config:
+@pytest.fixture(scope="session")
+def config(where_is_running) -> Config:
+    if where_is_running == "local":
+        return Config(
+        db_dsn="postgresql+asyncpg://user:password@localhost:5432/newsletter_backend_test",
+        rabbitmq="amqp://guest:guest@localhost:5672/",
+        redis="redis://localhost:6379/0",
+        test=True,
+        mail_username="test_user@example.com",
+        mail_password="supersecret",
+        mail_port=587,
+        mail_server="smtp.testmail.local",
+        mysql_uri="mysql+aiomysql://crm:5Q2M07BKPP5rOfo4uQsE0ZRe6rE9VBvf@percona:3306/db_alikson_old/test_db",
+        )
     return Config(
         db_dsn="postgresql+asyncpg://user:password@test-postgres:5432/newsletter_backend_test",
         rabbitmq="amqp://guest:guest@test-rabbit:5672/",

@@ -7,12 +7,15 @@ from sqlalchemy.ext.asyncio import async_sessionmaker, create_async_engine
 
 from src.infrastructure.postgres.tables import letters, metadata
 from src.infrastructure.postgres.transaction_manager import TransactionManager
+import re
 
 
 @pytest_asyncio.fixture(scope="session")
-async def engine(is_in_docker):
-    if is_in_docker == "docker":
+async def engine(where_is_running, config):
+    if where_is_running == "docker":
         db_dsn = "postgresql+asyncpg://user:password@test-postgres:5432/newsletter_backend_test"
+    elif where_is_running == "ci_cd":
+        db_dsn = re.sub(r"/([^/]+)$", "/tests", config.db_dsn)
     else:
         db_dsn = "postgresql+asyncpg://user:password@localhost:5432/newsletter_backend_test"
 

@@ -37,7 +37,7 @@ def pytest_addoption(parser):
 
 
 @pytest.fixture(scope="session")
-def is_in_docker(request):
+def where_is_running(request):
     return request.config.getoption("--scope")
 
 

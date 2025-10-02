@@ -1,6 +1,6 @@
 import pandas as pd  # type: ignore [import-untyped]
 import pytest
-from unittest.mock import AsyncMock, MagicMock, patch
+from unittest.mock import AsyncMock, MagicMock
 
 from src.infrastructure.mysql_price_list import PriceList
 

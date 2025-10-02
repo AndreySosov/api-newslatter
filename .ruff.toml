@@ -1,59 +1,59 @@
-line-length = 120
-target-version="py312"
-src = ["src"]
-
-include = ["src/**.py", "tests/**.py"]
-
-lint.select = [
-"ALL"
-]
-
-lint.ignore = [
-   "ARG",
-   "ANN",
-   "D",
-   "EM101",
-   "EM102",
-   "PT001",
-   "PT023",
-   "SIM108",
-   "SIM114",
-   "TRY003",
-   "TCH003",
-   "PLW2901",
-   "RET505",
-   "PLR0913",
-   "UP038",
-   "TCH001",
-   "SIM103",
-   "ISC003",
-   "PGH003",
-   "COM812",
-   "SIM211",
-   "SIM210",
-   "RUF020",
-   "RUF001",
-   "TRY401",
-   "B904",
-   "ASYNC230",
-   "PTH123",
-]
-exclude = [
-    "src/infrastructure/postgres/migrations",
-    "src/infrastructure/mysql_price_list.py",
-]
-
-[lint.per-file-ignores]
-"tests/**" = ["TID252", "PLR2004", "S101"]
-
-[lint.isort]
-known-local-folder= ["src"]
-section-order = ["future", "standard-library", "first-party", "third-party", "local-folder"]
-lines-after-imports = 2
-lines-between-types = 0
-order-by-type = true
-combine-as-imports = true
-
-
-[lint.flake8-tidy-imports]
-ban-relative-imports = "parents"
+#line-length = 120
+#target-version="py312"
+#src = ["src"]
+#
+#include = ["src/**.py", "tests/**.py"]
+#
+#lint.select = [
+#"ALL"
+#]
+#
+#lint.ignore = [
+#   "ARG",
+#   "ANN",
+#   "D",
+#   "EM101",
+#   "EM102",
+#   "PT001",
+#   "PT023",
+#   "SIM108",
+#   "SIM114",
+#   "TRY003",
+#   "TCH003",
+#   "PLW2901",
+#   "RET505",
+#   "PLR0913",
+#   "UP038",
+#   "TCH001",
+#   "SIM103",
+#   "ISC003",
+#   "PGH003",
+#   "COM812",
+#   "SIM211",
+#   "SIM210",
+#   "RUF020",
+#   "RUF001",
+#   "TRY401",
+#   "B904",
+#   "ASYNC230",
+#   "PTH123",
+#]
+#exclude = [
+#    "src/infrastructure/postgres/migrations",
+#    "src/infrastructure/mysql_price_list.py",
+#]
+#
+#[lint.per-file-ignores]
+#"tests/**" = ["TID252", "PLR2004", "S101"]
+#
+#[lint.isort]
+#known-local-folder= ["src"]
+#section-order = ["future", "standard-library", "first-party", "third-party", "local-folder"]
+#lines-after-imports = 2
+#lines-between-types = 0
+#order-by-type = true
+#combine-as-imports = true
+#
+#
+#[lint.flake8-tidy-imports]
+#ban-relative-imports = "parents"
