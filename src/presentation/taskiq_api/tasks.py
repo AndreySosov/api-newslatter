@@ -12,7 +12,8 @@ logger = structlog.get_logger()
 
 
 @broker.task
-async def execute_regular_task(*, client_email: str, liable_manager_name: str, liable_manager_email: str) -> None:
+async def execute_regular_task(*, client_email: str, liable_manager_name: str | None,
+                               liable_manager_email: str | None) -> None:
     client_info = ClientInfoDto(
         client_email=client_email,
         liable_manager_name=liable_manager_name,

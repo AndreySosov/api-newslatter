@@ -6,6 +6,7 @@ from sqlalchemy import (
     Table,
 )
 
+
 metadata = MetaData()
 
 letters = Table(

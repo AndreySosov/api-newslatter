@@ -1,6 +1,5 @@
-from sqlalchemy import delete, select, update
+from sqlalchemy import select, update
 from sqlalchemy.dialects.postgresql import insert
-
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from src.domain.entities.regular_letter import RegularLetter
