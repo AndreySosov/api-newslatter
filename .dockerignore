@@ -1,0 +1,13 @@
+/docs
+/htmlcov
+.gitignore
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.cache/
+.pytest_cache/
+.env
+.env.local
+.env.development
+.env.production
