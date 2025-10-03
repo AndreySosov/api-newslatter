@@ -6,11 +6,11 @@ from src.infrastructure.config.config_storage import Config
 
 @pytest.fixture(scope="session")
 def config(where_is_running) -> Config:
-    if where_is_running == "local":
+    if where_is_running == "docker":
         return Config(
-            db_dsn="postgresql+asyncpg://user:password@localhost:5432/newsletter_backend_test",
-            rabbitmq="amqp://guest:guest@localhost:5672/",
-            redis="redis://localhost:6379/0",
+            db_dsn="postgresql+asyncpg://user:password@test-postgres:5432/newsletter_backend_test",
+            rabbitmq="amqp://guest:guest@test-rabbit:5672/",
+            redis="redis://test-redis:6379/0",
             test=True,
             mail_username="test_user@example.com",
             mail_password="supersecret",
@@ -23,9 +23,9 @@ def config(where_is_running) -> Config:
         return load_forward_from_dotenv_file()
     else:
         return Config(
-            db_dsn="postgresql+asyncpg://user:password@test-postgres:5432/newsletter_backend_test",
-            rabbitmq="amqp://guest:guest@test-rabbit:5672/",
-            redis="redis://test-redis:6379/0",
+            db_dsn="postgresql+asyncpg://user:password@localhost:5432/newsletter_backend_test",
+            rabbitmq="amqp://guest:guest@localhost:5672/",
+            redis="redis://localhost:6379/0",
             test=True,
             mail_username="test_user@example.com",
             mail_password="supersecret",

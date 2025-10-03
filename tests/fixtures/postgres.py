@@ -12,12 +12,10 @@ import re
 
 @pytest_asyncio.fixture(scope="session")
 async def engine(where_is_running, config):
-    if where_is_running == "docker":
-        db_dsn = "postgresql+asyncpg://user:password@test-postgres:5432/newsletter_backend_test"
-    elif where_is_running == "ci_cd":
+    if where_is_running == "ci_cd":
         db_dsn = re.sub(r"/([^/]+)$", "/tests", config.db_dsn)
     else:
-        db_dsn = "postgresql+asyncpg://user:password@localhost:5432/newsletter_backend_test"
+        db_dsn = config.db_dsn
 
     engine = create_async_engine(db_dsn, echo=False, pool_pre_ping=True)
     yield engine
@@ -29,13 +27,6 @@ async def session_maker(engine):
     return async_sessionmaker(bind=engine, expire_on_commit=False)
 
 
-@pytest_asyncio.fixture(scope="function")
-async def session(session_maker):
-    session = session_maker()
-    yield session
-    await session.close()
-
-
 @pytest_asyncio.fixture(scope="function", autouse=True)
 async def setup_db(engine, logger):
     async with engine.begin() as conn:
@@ -43,6 +34,13 @@ async def setup_db(engine, logger):
     yield
     async with engine.begin() as conn:
         await conn.run_sync(metadata.drop_all)
+
+
+@pytest_asyncio.fixture(scope="function")
+async def session(session_maker, setup_db):
+    session = session_maker()
+    yield session
+    await session.close()
 
 
 @pytest_asyncio.fixture(scope="function")
