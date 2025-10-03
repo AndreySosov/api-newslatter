@@ -63,6 +63,8 @@ src = ["src"]
 include = ["src/**.py"]
 
 exclude = [
+    ".venv",
+    "__pycache__",
     "src/infrastructure/postgres/migrations",
     "src/infrastructure/mysql_price_list.py",
 ]
