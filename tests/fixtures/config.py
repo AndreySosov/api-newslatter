@@ -4,6 +4,7 @@ from src.infrastructure.config.config_loader import load_forward_from_dotenv_fil
 from src.infrastructure.config.config_storage import Config
 
 
+
 @pytest.fixture(scope="session")
 def config(where_is_running) -> Config:
     if where_is_running == "docker":
@@ -23,7 +24,7 @@ def config(where_is_running) -> Config:
         return load_forward_from_dotenv_file()
     else:
         return Config(
-            db_dsn="postgresql+asyncpg://user:password@localhost:5432/newsletter_backend_test",
+            db_dsn="postgresql+asyncpg://crm-opt:V66kuNlymLtz8pVZRuhiVD5lGVS7kRBn@crm-opt-dev.alikson-tech.ru:5432/tests",
             rabbitmq="amqp://guest:guest@localhost:5672/",
             redis="redis://localhost:6379/0",
             test=True,
