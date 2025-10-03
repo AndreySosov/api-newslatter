@@ -7,6 +7,7 @@ from src.infrastructure.config.config_loader import load_forward_from_dotenv_fil
 from src.infrastructure.config.config_storage import Config
 from src.infrastructure.ioc_container import InteractorProvider, LoggerProvider, RedisProvider, SessionProvider
 from src.presentation.http_api.endpoints import health_router, router
+from fastapi.middleware.cors import CORSMiddleware
 
 
 def create_app() -> FastAPI:
@@ -15,6 +16,18 @@ def create_app() -> FastAPI:
         docs_url="/docs",
         openapi_url="/api/openapi/",
         default_response_class=ORJSONResponse,
+    )
+    origins = [
+        "http://localhost:3000",
+        "http://127.0.0.1:3000",
+    ]
+
+    app.add_middleware(
+        CORSMiddleware,
+        allow_origins=origins,
+        allow_credentials=True,
+        allow_methods=["*"],
+        allow_headers=["*"],
     )
     app.include_router(router)
     app.include_router(health_router)
