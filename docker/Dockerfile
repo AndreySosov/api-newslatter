@@ -81,6 +81,7 @@ RUN chmod -R 777 /root
 
 COPY --from=build-image-base --chown=app:app /app /app
 COPY --chown=app:app env.txt /app/.env
+COPY --chown=app:app docker docker
 
 ENV TZ "Europe/Moscow"
 ENV PATH="/app/.venv/bin:$PATH"
