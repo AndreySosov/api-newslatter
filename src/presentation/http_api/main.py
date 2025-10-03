@@ -1,13 +1,13 @@
 from dishka import make_async_container
 from dishka.integrations.fastapi import setup_dishka
 from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import ORJSONResponse
 
 from src.infrastructure.config.config_loader import load_forward_from_dotenv_file
 from src.infrastructure.config.config_storage import Config
 from src.infrastructure.ioc_container import InteractorProvider, LoggerProvider, RedisProvider, SessionProvider
 from src.presentation.http_api.endpoints import health_router, router
-from fastapi.middleware.cors import CORSMiddleware
 
 
 def create_app() -> FastAPI:
