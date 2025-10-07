@@ -8,6 +8,8 @@ from src.infrastructure.config.config_loader import load_forward_from_dotenv_fil
 from src.infrastructure.config.config_storage import Config
 from src.infrastructure.ioc_container import InteractorProvider, LoggerProvider, RedisProvider, SessionProvider
 from src.presentation.http_api.endpoints import health_router, router
+from prometheus_fastapi_instrumentator import Instrumentator
+from src.infrastructure.observability.tracing import setup_tracing
 
 
 def create_app() -> FastAPI:
@@ -27,6 +29,9 @@ def create_app() -> FastAPI:
     )
     app.include_router(router)
     app.include_router(health_router)
+
+    Instrumentator().instrument(app).expose(app, endpoint="/metrics")
+
     return app
 
 
@@ -41,5 +46,6 @@ def app_factory() -> FastAPI:
         context={Config: config},
     )
     setup_dishka(container=container, app=app)
+    setup_tracing(app, service_name="newsletter_api")
 
     return app

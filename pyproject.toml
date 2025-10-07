@@ -32,6 +32,10 @@ dependencies = [
     "uvicorn>=0.37.0",
     "rust-just>=1.43.0",
     "aiosmtplib>=4.0.2",
+    "prometheus-fastapi-instrumentator>=7.1.0",
+    "opentelemetry-instrumentation-fastapi>=0.58b0",
+    "opentelemetry-sdk>=1.37.0",
+    "opentelemetry-exporter-otlp>=1.37.0",
 ]
 
 [tool.mypy]
