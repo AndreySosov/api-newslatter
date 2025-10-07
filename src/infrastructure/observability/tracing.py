@@ -13,10 +13,9 @@ def setup_tracing(app: FastAPI, config: Config, service_name: str = "newsletter_
     resource = Resource.create({"service.name": service_name})
 
     provider = TracerProvider(resource=resource)
-
     exporter = OTLPSpanExporter(
         endpoint=config.otlp_endpoint,
-        insecure=False,
+        insecure=True,
     )
 
     span_processor = BatchSpanProcessor(exporter)
