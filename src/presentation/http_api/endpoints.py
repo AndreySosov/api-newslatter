@@ -18,7 +18,7 @@ router = APIRouter(
 )
 
 
-@health_router.get("/health/")
+@health_router.get("/health")
 async def health_check() -> JSONResponse:
     return JSONResponse({"status": "ok"}, status_code=200)
 
