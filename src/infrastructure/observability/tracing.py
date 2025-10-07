@@ -6,14 +6,16 @@ from opentelemetry.sdk.resources import Resource
 from opentelemetry.sdk.trace import TracerProvider
 from opentelemetry.sdk.trace.export import BatchSpanProcessor
 
+from src.infrastructure.config.config_storage import Config
 
-def setup_tracing(app: FastAPI, service_name: str = "newsletter_api") -> None:
+
+def setup_tracing(app: FastAPI, config: Config, service_name: str = "newsletter_api") -> None:
     resource = Resource.create({"service.name": service_name})
 
     provider = TracerProvider(resource=resource)
 
     exporter = OTLPSpanExporter(
-        endpoint="https://jaeger.alikson-tech.ru:4317",
+        endpoint=config.otlp_endpoint,
         insecure=False,
     )
 

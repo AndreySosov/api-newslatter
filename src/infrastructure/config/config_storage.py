@@ -12,3 +12,4 @@ class Config:
     mail_port: int
     mail_server: str
     mysql_uri: str
+    otlp_endpoint: str

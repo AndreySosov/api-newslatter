@@ -4,7 +4,6 @@ from src.infrastructure.config.config_loader import load_forward_from_dotenv_fil
 from src.infrastructure.config.config_storage import Config
 
 
-
 @pytest.fixture(scope="session")
 def config(where_is_running) -> Config:
     if where_is_running == "docker":
@@ -18,6 +17,7 @@ def config(where_is_running) -> Config:
             mail_port=587,
             mail_server="smtp.testmail.local",
             mysql_uri="mysql+aiomysql://crm:5Q2M07BKPP5rOfo4uQsE0ZRe6rE9VBvf@percona:3306/db_alikson_old/test_db",
+            otlp_endpoint="https://example.com",
         )
 
     elif where_is_running == "ci_cd":
@@ -33,4 +33,5 @@ def config(where_is_running) -> Config:
             mail_port=587,
             mail_server="smtp.testmail.local",
             mysql_uri="mysql+aiomysql://crm:5Q2M07BKPP5rOfo4uQsE0ZRe6rE9VBvf@percona:3306/db_alikson_old/test_db",
+            otlp_endpoint="https://example.com",
         )

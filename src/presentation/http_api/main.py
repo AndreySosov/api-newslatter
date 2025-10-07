@@ -46,6 +46,6 @@ def app_factory() -> FastAPI:
         context={Config: config},
     )
     setup_dishka(container=container, app=app)
-    setup_tracing(app, service_name="newsletter_api")
+    setup_tracing(app, config=config, service_name="newsletter_api")
 
     return app
