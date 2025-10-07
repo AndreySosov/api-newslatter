@@ -9,8 +9,7 @@ from src.application.interactors.create_regular_letter_interactor import CreateR
 from src.application.interactors.remove_from_scheduling_interactor import RemoveFromSchedulingInteractor
 from src.infrastructure.exceptions import ObjDoesNotExistsError
 from src.infrastructure.reader.letters_reader import Letter, LettersReader
-from src.presentation.taskiq_api.main import broker
-from src.presentation.taskiq_api.tasks import execute_regular_task
+
 
 health_router = APIRouter(prefix="", tags=["health"])
 router = APIRouter(
