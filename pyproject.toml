@@ -31,6 +31,7 @@ dependencies = [
     "taskiq-redis>=1.1.0",
     "uvicorn>=0.37.0",
     "rust-just>=1.43.0",
+    "aiosmtplib>=4.0.2",
 ]
 
 [tool.mypy]

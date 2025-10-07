@@ -1,9 +1,10 @@
-import smtplib
 import ssl
 from dataclasses import dataclass
 from email.mime.application import MIMEApplication
 from email.mime.multipart import MIMEMultipart
 from email.mime.text import MIMEText
+
+import aiosmtplib
 
 
 @dataclass
@@ -25,11 +26,20 @@ class SmtpClient:
     def __init__(self, config: EmailConfig):
         self.config = config
 
-    def send_mail(self, _email_message: EmailMessage, recipient: str) -> None:
+    async def send_mail(self, _email_message: EmailMessage, recipient: str) -> None:
+        message = self._serialize_email(_email_message, recipient)
+
         context = ssl.create_default_context()
-        with smtplib.SMTP_SSL(self.config.MAIL_SERVER, self.config.MAIL_PORT, context=context) as server:
-            server.login(self.config.MAIL_USERNAME, self.config.MAIL_PASSWORD)
-            server.send_message(self._serialize_email(_email_message, recipient))
+
+        await aiosmtplib.send(
+            message,
+            hostname=self.config.MAIL_SERVER,
+            port=self.config.MAIL_PORT,
+            username=self.config.MAIL_USERNAME,
+            password=self.config.MAIL_PASSWORD,
+            use_tls=True,
+            tls_context=context,
+        )
 
     def _serialize_email(self, _email_message: EmailMessage, recipient: str) -> MIMEMultipart:
         msg = MIMEMultipart()

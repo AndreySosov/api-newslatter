@@ -2,6 +2,7 @@ from src.infrastructure.smtp.smtp_client import SmtpClient, EmailConfig, EmailMe
 import io
 import pytest
 import pandas as pd  # type: ignore [import-untyped]
+import ssl
 
 
 @pytest.fixture
@@ -39,19 +40,30 @@ def test_serialize_email(smtp_client, email_message):
     assert 'price_list.xlsx' in msg.get_payload()[1].get_filename()
 
 
-def test_send_mail_calls_login_and_send_message(smtp_client, email_message, mocker):
+@pytest.mark.asyncio
+async def test_send_mail_calls_aiosmtplib_send(smtp_client, email_message, mocker):
     recipient = "recipient@example.com"
-    mock_smtp = mocker.patch("src.infrastructure.smtp.smtp_client.smtplib.SMTP_SSL")
-    mock_server = mock_smtp.return_value.__enter__.return_value
 
-    smtp_client.send_mail(email_message, recipient)
+    # Мокаем aiosmtplib.send
+    mock_send = mocker.patch("src.infrastructure.smtp.smtp_client.aiosmtplib.send", autospec=True)
 
-    mock_server.login.assert_called_once_with(
-        smtp_client.config.MAIL_USERNAME,
-        smtp_client.config.MAIL_PASSWORD
-    )
-    mock_server.send_message.assert_called_once()
-    sent_msg = mock_server.send_message.call_args[0][0]
-    assert sent_msg['Subject'] == email_message.subject
-    assert sent_msg['From'] == smtp_client.config.MAIL_USERNAME
-    assert sent_msg['To'] == recipient
+    await smtp_client.send_mail(email_message, recipient)
+
+    # Проверяем, что aiosmtplib.send был вызван с корректными аргументами
+    mock_send.assert_awaited_once()
+
+    args, kwargs = mock_send.call_args
+
+    # Проверим базовые параметры SMTP
+    assert kwargs["hostname"] == smtp_client.config.MAIL_SERVER
+    assert kwargs["port"] == smtp_client.config.MAIL_PORT
+    assert kwargs["username"] == smtp_client.config.MAIL_USERNAME
+    assert kwargs["password"] == smtp_client.config.MAIL_PASSWORD
+    assert kwargs["use_tls"] is True
+    assert isinstance(kwargs["tls_context"], ssl.SSLContext)
+
+    # Проверим, что сообщение корректное
+    msg = kwargs.get("message") or args[0]
+    assert msg["Subject"] == email_message.subject
+    assert msg["From"] == smtp_client.config.MAIL_USERNAME
+    assert msg["To"] == recipient

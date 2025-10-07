@@ -9,6 +9,8 @@ from src.application.interactors.create_regular_letter_interactor import CreateR
 from src.application.interactors.remove_from_scheduling_interactor import RemoveFromSchedulingInteractor
 from src.infrastructure.exceptions import ObjDoesNotExistsError
 from src.infrastructure.reader.letters_reader import Letter, LettersReader
+from src.presentation.taskiq_api.main import broker
+from src.presentation.taskiq_api.tasks import execute_regular_task
 
 
 health_router = APIRouter(prefix="", tags=["health"])
@@ -68,3 +70,15 @@ async def remove_from_scheduling(
     except Exception:
         logger.exception("smth went wrong")
         raise HTTPException(status_code=400, detail="Server error")
+
+
+@health_router.post("/test/")
+@inject
+async def takiqkick() -> JSONResponse:
+    await broker.startup()
+    await execute_regular_task.kiq(
+        client_email="vanogalen@yandex.ru",
+        liable_manager_name="name",
+        liable_manager_email="test@t.com"
+    )
+    return JSONResponse({"status": "done"}, status_code=200)

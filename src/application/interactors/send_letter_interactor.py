@@ -37,7 +37,7 @@ class SendLetterInteractor:
         with open(file_name, mode="rb") as file:
             file_content = file.read()
 
-        self.smtp_client.send_mail(
+        await self.smtp_client.send_mail(
             _email_message=EmailMessage(
                 subject="Рассылка прайс листа",
                 text=self.email_text.format(client.liable_manager_name, client.liable_manager_email),
