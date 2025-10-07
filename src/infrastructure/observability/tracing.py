@@ -13,8 +13,8 @@ def setup_tracing(app: FastAPI, service_name: str = "newsletter_api") -> None:
     provider = TracerProvider(resource=resource)
 
     exporter = OTLPSpanExporter(
-        endpoint="https://jaeger.alikson-tech.ru/search",
-        insecure=True,
+        endpoint="https://jaeger.alikson-tech.ru:4317",
+        insecure=False,
     )
 
     span_processor = BatchSpanProcessor(exporter)
