@@ -7,7 +7,7 @@ from src.infrastructure.config.config_storage import Config
 @pytest.fixture(scope="session")
 def config(where_is_running, logger) -> Config:
     if where_is_running == "docker":
-        return Config(
+        config = Config(
             db_dsn="postgresql+asyncpg://user:password@test-postgres:5432/newsletter_backend_test",
             rabbitmq="amqp://guest:guest@test-rabbit:5672/",
             redis="redis://test-redis:6379/0",
@@ -21,9 +21,9 @@ def config(where_is_running, logger) -> Config:
         )
 
     elif where_is_running == "ci_cd":
-        return load_forward_from_dotenv_file()
+        config = load_forward_from_dotenv_file()
     else:
-        return Config(
+        config = Config(
             db_dsn="postgresql+asyncpg://crm-opt:V66kuNlymLtz8pVZRuhiVD5lGVS7kRBn@crm-opt-dev.alikson-tech.ru:5432/tests",
             rabbitmq="amqp://guest:guest@localhost:5672/",
             redis="redis://localhost:6379/0",
@@ -35,3 +35,5 @@ def config(where_is_running, logger) -> Config:
             mysql_uri="mysql+aiomysql://crm:5Q2M07BKPP5rOfo4uQsE0ZRe6rE9VBvf@percona:3306/db_alikson_old/test_db",
             otlp_endpoint="https://example.com",
         )
+    logger.info(config)
+    return config
