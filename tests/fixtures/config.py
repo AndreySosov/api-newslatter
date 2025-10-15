@@ -6,7 +6,9 @@ from src.infrastructure.config.config_storage import Config
 
 @pytest.fixture(scope="session")
 def config(where_is_running, logger) -> Config:
+    logger.info(where_is_running)
     if where_is_running == "docker":
+        logger.info("сonfig for docker run")
         config = Config(
             db_dsn="postgresql+asyncpg://user:password@test-postgres:5432/newsletter_backend_test",
             rabbitmq="amqp://guest:guest@test-rabbit:5672/",
@@ -21,8 +23,10 @@ def config(where_is_running, logger) -> Config:
         )
 
     elif where_is_running == "ci_cd":
+        logger.info("сonfig for ci cd run")
         config = load_forward_from_dotenv_file()
     else:
+        logger.info("сonfig for local run")
         config = Config(
             db_dsn="postgresql+asyncpg://crm-opt:V66kuNlymLtz8pVZRuhiVD5lGVS7kRBn@crm-opt-dev.alikson-tech.ru:5432/tests",
             rabbitmq="amqp://guest:guest@localhost:5672/",
