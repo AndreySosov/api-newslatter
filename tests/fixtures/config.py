@@ -5,7 +5,7 @@ from src.infrastructure.config.config_storage import Config
 
 
 @pytest.fixture(scope="session")
-def config(where_is_running) -> Config:
+def config(where_is_running, logger) -> Config:
     if where_is_running == "docker":
         return Config(
             db_dsn="postgresql+asyncpg://user:password@test-postgres:5432/newsletter_backend_test",
