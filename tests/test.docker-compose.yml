@@ -76,7 +76,7 @@ services:
     entrypoint: >
       sh -c '
       while ! nc -z test-postgres 5432; do sleep 1; done &&
-      pytest tests/src/ --scope=docker
+      pytest tests/src/ 
       '
 
 

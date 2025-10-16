@@ -13,8 +13,8 @@ docker:
     docker-compose -f ./local_deploy/docker-compose-dev.yml up -d --build
 
 # run all tests
-test +param="local":
-    pytest --verbose --exitfirst --failed-first  --showlocals  --scope={{param}}
+test:
+    pytest --verbose --exitfirst --failed-first  --showlocals
 
 
 # run lint, mypy, tests
