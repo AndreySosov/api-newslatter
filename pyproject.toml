@@ -38,6 +38,14 @@ dependencies = [
     "opentelemetry-exporter-otlp>=1.37.0",
 ]
 
+[dependency-groups]
+dev = [
+    "commitizen>=4.9.1",
+    "mypy>=1.18.2",
+    "ruff>=0.13.1",
+]
+
+
 [tool.mypy]
 pretty = true
 strict = true
@@ -131,3 +139,68 @@ asyncio_default_fixture_loop_scope = "session"
 asyncio_default_test_loop_scope = "session"
 log_cli = false
 addopts = "--cov=src --cov-report=xml -s -vv --color=yes"
+
+
+
+[tool.commitizen]
+name = "cz_customize"
+version_provider = "pep621"
+version_scheme = "semver"
+update_changelog_on_bump = true
+annotated_tag = true
+changelog_file = "CHANGELOG.md"
+tag_format = "v$version"
+legacy_tag_formats = ["$version"]
+
+[tool.commitizen.customize]
+message_template = "{{type}}{% if scope %}({{scope}}){% endif %}: {{message}}{% if body %}\n\n{{body}}{% endif %}\n\nMETA: {{meta_message}}"
+schema = "<type>(<scope>): <message>\n\n<body>\n\nMETA: <meta_message>"
+commit_parser = "(?s)(?P<type>[^()!:]+)(\\((?P<scope>[^)]+)\\))?!?:\\s(?P<message>[^\\n]+)(?:\\n\\n(?P<body>.*))?"
+bump_pattern = "^(break|feature|bugfix|optimization|refactoring|chore|testing)(!?)"
+bump_map = { break = "MAJOR", feature = "MINOR", bugfix = "PATCH", optimization = "PATCH", refactoring = "PATCH",  chore = "PATCH", testing = "PATCH" }
+changelog_pattern = "^(break|feature|bugfix|optimization|refactoring|chore|testing)"
+
+[[tool.commitizen.customize.questions]]
+type = "select"
+name = "type"
+message = "Выберите тип изменения"
+use_search_filter = true
+use_jk_keys = false
+choices = [
+    { value = "break", name = "break: Мажорные изменения (ломает совместимость)" },
+    { value = "feature", name = "feature: Новая функциональность" },
+    { value = "bugfix", name = "bugfix: Исправление ошибки" },
+    { value = "docs", name = "docs: Изменения в документации" },
+    { value = "refactoring", name = "refactoring: Рефакторинг кода" },
+    { value = "optimization", name = "optimization: Оптимизация производительности" },
+    { value = "testing", name = "testing: Изменения в тестах" },
+    { value = "chore", name = "chore: Изменения конфигурации" },
+    { value = "style", name = "style: Изменения форматирования" },
+    { value = "ci", name = "ci: Изменения CI/CD" },
+]
+
+[[tool.commitizen.customize.questions]]
+type = "input"
+name = "scope"
+message = "Область изменений"
+default = ""
+
+[[tool.commitizen.customize.questions]]
+type = "input"
+name = "message"
+message = "Краткое описание"
+
+[[tool.commitizen.customize.questions]]
+type = "input"
+name = "body"
+message = "Подробности (опционально)"
+multiline = true
+default = ""
+
+[[tool.commitizen.customize.questions]]
+type = "input"
+name = "meta_message"
+message = "Метаинформация коммита, например задача из jira "
+multiline = true
+default = ""
+

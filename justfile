@@ -22,3 +22,15 @@ pre-commit:
     just lint
     just mypy
     just test
+
+# run commitezen commit
+c:
+    cz commit
+
+# run commitezen bump version
+new-ver:
+    cz bump
+    uv sync
+    git add uv.lock
+    git commit --amend --no-edit
+    git tag -f v$(cz version --project)
