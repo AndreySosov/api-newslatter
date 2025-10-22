@@ -1,13 +1,12 @@
+import sentry_sdk
 from fastapi.responses import JSONResponse
 from starlette.requests import Request
-import sentry_sdk
 
 
-async def server_error_middleware(request: Request, call_next):
+async def server_error_middleware(request: Request, call_next): # type: ignore
     try:
-        response = await call_next(request)
-        return response
-    except Exception as e:
+        return await call_next(request)
+    except Exception as e: # noqa: BLE001
         sentry_sdk.capture_exception(e)
         return JSONResponse(
             {"detail": "Server error"},

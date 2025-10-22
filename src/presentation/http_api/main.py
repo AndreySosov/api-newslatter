@@ -1,18 +1,17 @@
+import sentry_sdk
 from dishka import make_async_container
 from dishka.integrations.fastapi import setup_dishka
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import ORJSONResponse
 from prometheus_fastapi_instrumentator import Instrumentator
+from sentry_sdk.integrations.fastapi import FastApiIntegration
 
 from src.infrastructure.config.config_loader import load_forward_from_dotenv_file
 from src.infrastructure.config.config_storage import Config
 from src.infrastructure.ioc_container import InteractorProvider, LoggerProvider, RedisProvider, SessionProvider
 from src.infrastructure.observability.tracing import setup_tracing
 from src.presentation.http_api.endpoints import health_router, router
-
-import sentry_sdk
-from sentry_sdk.integrations.fastapi import FastApiIntegration
 from src.presentation.http_api.middleware import server_error_middleware
 
 
