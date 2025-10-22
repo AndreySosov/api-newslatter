@@ -17,6 +17,7 @@ def load_config_from_env() -> Config:
         mail_server=os.environ["MAIL_SERVER"],
         mysql_uri=os.environ["MYSQL_URI"],
         otlp_endpoint=os.environ["OTLP_ENDPOINT"],
+        glitchtip=os.environ["GLITCHTIP"],
     )
 
 

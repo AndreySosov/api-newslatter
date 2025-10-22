@@ -11,6 +11,10 @@ from src.infrastructure.ioc_container import InteractorProvider, LoggerProvider,
 from src.infrastructure.observability.tracing import setup_tracing
 from src.presentation.http_api.endpoints import health_router, router
 
+import sentry_sdk
+from sentry_sdk.integrations.fastapi import FastApiIntegration
+from src.presentation.http_api.middleware import server_error_middleware
+
 
 def create_app() -> FastAPI:
     app = FastAPI(
@@ -37,7 +41,17 @@ def create_app() -> FastAPI:
 
 def app_factory() -> FastAPI:
     config = load_forward_from_dotenv_file()
+
     app = create_app()
+
+    sentry_sdk.init(
+        dsn=config.glitchtip,
+        integrations=[FastApiIntegration()],
+        environment="production",
+    )
+
+    app.middleware("http")(server_error_middleware)
+
     container = make_async_container(
         LoggerProvider(),
         SessionProvider(),
@@ -45,6 +59,7 @@ def app_factory() -> FastAPI:
         InteractorProvider(),
         context={Config: config},
     )
+
     setup_dishka(container=container, app=app)
     setup_tracing(app, config=config, service_name="newsletter_api")
 

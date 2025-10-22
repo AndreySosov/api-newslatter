@@ -10,7 +10,6 @@ from src.application.interactors.remove_from_scheduling_interactor import Remove
 from src.infrastructure.exceptions import ObjDoesNotExistsError
 from src.infrastructure.reader.letters_reader import Letter, LettersReader
 
-
 health_router = APIRouter(prefix="", tags=["health"])
 router = APIRouter(
     prefix="/api/newsletter",
