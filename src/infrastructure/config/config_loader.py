@@ -18,6 +18,7 @@ def load_config_from_env() -> Config:
         mysql_uri=os.environ["MYSQL_URI"],
         otlp_endpoint=os.environ["OTLP_ENDPOINT"],
         glitchtip=os.environ["GLITCHTIP"],
+        debug=bool(int(os.environ.get("DEBUG", "0"))),
     )
 
 

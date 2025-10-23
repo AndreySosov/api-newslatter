@@ -52,6 +52,7 @@ def app_factory() -> FastAPI:
         RedisProvider(),
         InteractorProvider(),
         context={Config: config},
+        skip_validation=False if config.debug else True,
     )
 
     setup_dishka(container=container, app=app)
