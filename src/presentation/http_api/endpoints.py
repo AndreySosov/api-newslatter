@@ -1,4 +1,3 @@
-import structlog
 from dishka import FromDishka
 from dishka.integrations.fastapi import inject
 from fastapi import APIRouter, HTTPException
@@ -9,6 +8,7 @@ from src.application.interactors.create_regular_letter_interactor import CreateR
 from src.application.interactors.remove_from_scheduling_interactor import RemoveFromSchedulingInteractor
 from src.infrastructure.exceptions import ObjDoesNotExistsError
 from src.infrastructure.reader.letters_reader import Letter, LettersReader
+
 
 health_router = APIRouter(prefix="", tags=["health"])
 router = APIRouter(
