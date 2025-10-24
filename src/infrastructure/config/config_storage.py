@@ -13,5 +13,5 @@ class Config:
     mail_server: str
     mysql_uri: str
     otlp_endpoint: str
-    glitchtip: str
+    glitchtip_dsn: str
     debug: bool
