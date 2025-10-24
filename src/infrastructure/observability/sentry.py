@@ -6,7 +6,7 @@ from src.infrastructure.config.config_storage import Config
 
 def sentry_init(config: Config) -> None:
     sentry_sdk.init(
-        dsn=config.glitchtip,
+        dsn=config.glitchtip_dsn,
         integrations=[FastApiIntegration()],
         environment="production",
         traces_sample_rate=1.0,
