@@ -1,4 +1,3 @@
-import structlog
 from dishka import FromDishka
 from dishka.integrations.fastapi import inject
 from fastapi import APIRouter, HTTPException
@@ -27,14 +26,9 @@ async def health_check() -> JSONResponse:
 @inject
 async def add_new_letter_to_cron(
         payload: CreateLetterDTO, interactor: FromDishka[CreateRegularLetterInteractor],
-        logger: FromDishka[structlog.BoundLogger]
 ) -> JSONResponse:
-    try:
-        await interactor(payload)
-        return JSONResponse({"status": "done", "msg": "created_successfully"}, status_code=200)
-    except Exception:
-        logger.exception("smth went wrong")
-        raise HTTPException(status_code=400, detail="Server error")
+    await interactor(payload)
+    return JSONResponse({"status": "done", "msg": "created_successfully"}, status_code=200)
 
 
 @router.get("/all/")
@@ -58,13 +52,9 @@ async def get_all_scheduled_letter_by_client_id(client_id: int, reader: FromDish
 @inject
 async def remove_from_scheduling(
         client_id: int, interactor: FromDishka[RemoveFromSchedulingInteractor],
-        logger: FromDishka[structlog.BoundLogger]
 ) -> JSONResponse:
     try:
         await interactor(client_id=client_id)
         return JSONResponse({"status": "done"}, status_code=200)
     except ObjDoesNotExistsError:
         raise HTTPException(status_code=400, detail="does not exist")
-    except Exception:
-        logger.exception("smth went wrong")
-        raise HTTPException(status_code=400, detail="Server error")

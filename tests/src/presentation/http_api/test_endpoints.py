@@ -39,20 +39,6 @@ async def test_add_new_letter_to_cron(letter_payload, client, session, logger):
 
 
 @pytest.mark.asyncio
-async def test_add_new_letter_to_cron_smth_went_wrong(letter_payload, client):
-    with patch(
-            "src.presentation.http_api.endpoints.CreateRegularLetterInteractor.__call__",
-    ) as mocked_call:
-        mocked_call.side_effect = Exception("something went wrong")
-
-        response = await client.post("/api/newsletter/", json=letter_payload)
-
-        assert response.status_code == 400
-        data = response.json()
-        assert data["detail"] == "Server error"
-
-
-@pytest.mark.asyncio
 async def test_list_all_scheduled_letters(client, logger, insert_several_letters):
     response = await client.get("/api/newsletter/all/")
 
@@ -133,20 +119,6 @@ async def test_remove_from_scheduling_client_id_does_not_exist(client):
     response = await client.delete("/api/newsletter/12/")
     assert response.status_code == 400, response.content
     assert response.json()["detail"] == "does not exist"
-
-
-@pytest.mark.asyncio
-async def test_remove_from_scheduling_smth_went_wrong(client):
-    with patch(
-            "src.presentation.http_api.endpoints.RemoveFromSchedulingInteractor.__call__",
-    ) as mocked_call:
-        mocked_call.side_effect = Exception("something went wrong")
-
-        response = await client.delete("/api/newsletter/12/")
-
-        assert response.status_code == 400
-        data = response.json()
-        assert data["detail"] == "Server error"
 
 
 @pytest.mark.asyncio

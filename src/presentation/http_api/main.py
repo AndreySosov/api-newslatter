@@ -8,8 +8,10 @@ from prometheus_fastapi_instrumentator import Instrumentator
 from src.infrastructure.config.config_loader import load_forward_from_dotenv_file
 from src.infrastructure.config.config_storage import Config
 from src.infrastructure.ioc_container import InteractorProvider, LoggerProvider, RedisProvider, SessionProvider
+from src.infrastructure.observability.sentry import sentry_init
 from src.infrastructure.observability.tracing import setup_tracing
 from src.presentation.http_api.endpoints import health_router, router
+from src.presentation.http_api.middleware import server_error_middleware
 
 
 def create_app() -> FastAPI:
@@ -37,14 +39,22 @@ def create_app() -> FastAPI:
 
 def app_factory() -> FastAPI:
     config = load_forward_from_dotenv_file()
+
     app = create_app()
+
+    sentry_init(config=config)
+
+    app.middleware("http")(server_error_middleware)
+
     container = make_async_container(
         LoggerProvider(),
         SessionProvider(),
         RedisProvider(),
         InteractorProvider(),
         context={Config: config},
+        skip_validation=False if config.debug else True,
     )
+
     setup_dishka(container=container, app=app)
     setup_tracing(app, config=config, service_name="newsletter_api")
 
